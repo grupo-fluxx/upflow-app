@@ -147,19 +147,20 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
             decoration: InputDecoration(labelText: l10n.password),
           ),
           const SizedBox(height: 12),
-          SwitchListTile.adaptive(
-            value: onboarding.hasAcceptedTerms,
-            onChanged: authUi.isLoading
-                ? null
-                : (v) => ref.read(onboardingControllerProvider.notifier).setHasAcceptedTerms(v),
-            contentPadding: EdgeInsets.zero,
-            title: LegalAcceptanceText(
-              onOpenUrl: (uri) => _openUri(uri, fallbackMessage: l10n.openLinkFailed),
-              style: TextStyle(color: cs.onSurface),
-              secondaryStyle: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
+          if (!_isLogin)
+            SwitchListTile.adaptive(
+              value: onboarding.hasAcceptedTerms,
+              onChanged: authUi.isLoading
+                  ? null
+                  : (v) => ref.read(onboardingControllerProvider.notifier).setHasAcceptedTerms(v),
+              contentPadding: EdgeInsets.zero,
+              title: LegalAcceptanceText(
+                onOpenUrl: (uri) => _openUri(uri, fallbackMessage: l10n.openLinkFailed),
+                style: TextStyle(color: cs.onSurface),
+                secondaryStyle: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(l10n.acceptLegalHelper, style: TextStyle(color: cs.onSurfaceVariant)),
             ),
-            subtitle: Text(l10n.acceptLegalHelper, style: TextStyle(color: cs.onSurfaceVariant)),
-          ),
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,

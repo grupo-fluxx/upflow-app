@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:upflow_1/core/analytics/analytics_observer.dart';
@@ -30,6 +31,21 @@ class AppRouter {
   static final _shellKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
   static final _authListenable = SupabaseAuthListenable();
 
+  /// Check if user has a plan (completed onboarding)
+  static Future<bool> _hasUserPlan(String userId) async {
+    try {
+      final result = await SupabaseConfig.client
+          .from('user_plans')
+          .select('id')
+          .eq('user_id', userId)
+          .limit(1);
+      return (result as List).isNotEmpty;
+    } catch (e) {
+      debugPrint('Failed to check user_plans for $userId: $e');
+      return false;
+    }
+  }
+
   static final GoRouter router = GoRouter(
     navigatorKey: _rootKey,
     initialLocation: AppRoutePaths.onboardingWelcome,
@@ -48,8 +64,10 @@ class AppRouter {
         return null;
       }
 
-      final completed = await AppAuthCache.getOnboardingCompleted(SupabaseConfig.client, user.id);
-      if (completed == true) {
+      // Verifica se user já tem um plano (onboarding foi completo)
+      final hasUserPlan = await _hasUserPlan(user.id);
+
+      if (hasUserPlan) {
         if (inOnboarding) return AppRoutePaths.tabsHome;
         return null;
       }
