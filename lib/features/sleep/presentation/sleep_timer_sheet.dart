@@ -39,14 +39,17 @@ class SleepTimerSheet extends ConsumerWidget {
               child: Container(
                 width: 40,
                 height: 4,
-                decoration: BoxDecoration(color: cs.outlineVariant, borderRadius: BorderRadius.circular(99)),
+                decoration: BoxDecoration(
+                    color: cs.outlineVariant, borderRadius: BorderRadius.circular(99)),
               ),
             ),
             const SizedBox(height: 14),
             Text('Timer de sono', style: text.titleMedium?.copyWith(color: cs.onSurface)),
             const SizedBox(height: 6),
             Text(
-              active ? 'O áudio será pausado em ${(remaining.inMinutes).clamp(0, 999)} min.' : 'Defina quando o áudio deve parar automaticamente.',
+              active
+                  ? 'O áudio será pausado em ${(remaining.inMinutes).clamp(0, 999)} min.'
+                  : 'Defina quando o áudio deve parar automaticamente.',
               style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4),
             ),
             const SizedBox(height: 16),
@@ -103,7 +106,9 @@ class _TimerChip extends ConsumerWidget {
       highlightColor: Colors.transparent,
       borderRadius: BorderRadius.circular(999),
       onTap: () {
-        ref.read(audioPlayerControllerProvider.notifier).setSleepTimer(minutes == null ? null : Duration(minutes: minutes!));
+        ref
+            .read(audioPlayerControllerProvider.notifier)
+            .setSleepTimer(minutes == null ? null : Duration(minutes: minutes!));
         Navigator.of(context).pop();
       },
       child: Container(
@@ -111,9 +116,16 @@ class _TimerChip extends ConsumerWidget {
         decoration: BoxDecoration(
           color: selected ? cs.primaryContainer : cs.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(color: selected ? cs.primary.withValues(alpha: 0.35) : cs.outlineVariant.withValues(alpha: 0.7)),
+          border: Border.all(
+              color: selected
+                  ? cs.primary.withValues(alpha: 0.35)
+                  : cs.outlineVariant.withValues(alpha: 0.7)),
         ),
-        child: Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: selected ? cs.onPrimaryContainer : cs.onSurface)),
+        child: Text(label,
+            style: Theme.of(context)
+                .textTheme
+                .labelLarge
+                ?.copyWith(color: selected ? cs.onPrimaryContainer : cs.onSurface)),
       ),
     );
   }

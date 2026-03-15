@@ -1,14 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:upflow_1/supabase/supabase_config.dart';
 
 void main() {
   group('Connection Pooling Load Test', () {
-    late SupabaseClient client;
-
     setUpAll(() async {
       // Initialize Supabase (assumes connection pooling is enabled in Supabase dashboard)
-      // client = Supabase.instance.client;
+      // No initialization needed for specification tests
     });
 
     test('Load test: 100 concurrent simple queries', () async {

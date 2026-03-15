@@ -10,7 +10,8 @@ class AuthUiState {
   final bool isLoading;
   final String? error;
 
-  AuthUiState copyWith({bool? isLoading, String? error}) => AuthUiState(isLoading: isLoading ?? this.isLoading, error: error);
+  AuthUiState copyWith({bool? isLoading, String? error}) =>
+      AuthUiState(isLoading: isLoading ?? this.isLoading, error: error);
 }
 
 class AuthController extends Notifier<AuthUiState> {

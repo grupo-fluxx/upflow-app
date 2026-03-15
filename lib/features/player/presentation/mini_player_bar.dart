@@ -55,7 +55,8 @@ class MiniPlayerBar extends ConsumerWidget {
                       Container(
                         width: 38,
                         height: 38,
-                        decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
+                        decoration: BoxDecoration(
+                            color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
                         child: Icon(Icons.graphic_eq_rounded, color: cs.primary, size: 20),
                       ),
                       const SizedBox(width: 12),
@@ -63,16 +64,23 @@ class MiniPlayerBar extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(meta.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                            Text(meta.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: text.titleSmall?.copyWith(color: cs.onSurface)),
                             const SizedBox(height: 2),
-                            Text(meta.narrator ?? 'Em reprodução', maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                            Text(meta.narrator ?? 'Em reprodução',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                           ],
                         ),
                       ),
                       IconButton(
                         tooltip: ui.isPlaying ? 'Pausar' : 'Tocar',
                         onPressed: () => ref.read(audioPlayerControllerProvider.notifier).toggle(),
-                        icon: Icon(ui.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded, color: cs.onSurface),
+                        icon: Icon(ui.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                            color: cs.onSurface),
                       ),
                     ],
                   ),

@@ -18,7 +18,11 @@ class AppAuthCache {
   static Future<bool?> getOnboardingCompleted(SupabaseClient client, String userId) async {
     if (_userId == userId && _onboardingCompleted != null) return _onboardingCompleted;
     try {
-      final row = await client.from('profiles').select('onboarding_completed').eq('id', userId).maybeSingle();
+      final row = await client
+          .from('profiles')
+          .select('onboarding_completed')
+          .eq('id', userId)
+          .maybeSingle();
       _userId = userId;
       _onboardingCompleted = (row?['onboarding_completed'] as bool?) ?? false;
       return _onboardingCompleted;

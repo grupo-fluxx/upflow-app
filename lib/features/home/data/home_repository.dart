@@ -11,7 +11,10 @@ class ProfileSummary {
   static ProfileSummary fromJson(Map<String, dynamic> json) {
     final userId = (json['id'] ?? '').toString();
     if (userId.isEmpty) throw StateError('Invalid profiles row: id is required.');
-    return ProfileSummary(userId: userId, name: (json['name'] as String?), primaryGoal: (json['primary_goal'] as String?));
+    return ProfileSummary(
+        userId: userId,
+        name: (json['name'] as String?),
+        primaryGoal: (json['primary_goal'] as String?));
   }
 }
 
@@ -21,7 +24,9 @@ class StreakSummary {
   final int currentStreak;
   final int longestStreak;
 
-  static StreakSummary fromJson(Map<String, dynamic> json) => StreakSummary(currentStreak: (json['current_streak'] as num?)?.toInt() ?? 0, longestStreak: (json['longest_streak'] as num?)?.toInt() ?? 0);
+  static StreakSummary fromJson(Map<String, dynamic> json) => StreakSummary(
+      currentStreak: (json['current_streak'] as num?)?.toInt() ?? 0,
+      longestStreak: (json['longest_streak'] as num?)?.toInt() ?? 0);
 }
 
 class UserPlanDay {
@@ -39,7 +44,11 @@ class UserPlanDay {
 }
 
 class UserPlanSummary {
-  const UserPlanSummary({required this.id, required this.currentDay, required this.status, required this.sessionsOrder});
+  const UserPlanSummary(
+      {required this.id,
+      required this.currentDay,
+      required this.status,
+      required this.sessionsOrder});
 
   final String id;
   final int currentDay;
@@ -85,7 +94,11 @@ class HomeRepository {
 
   Future<ProfileSummary> fetchProfileSummary(String userId) async {
     try {
-      final row = await _client.from('profiles').select('id,name,primary_goal').eq('id', userId).maybeSingle();
+      final row = await _client
+          .from('profiles')
+          .select('id,name,primary_goal')
+          .eq('id', userId)
+          .maybeSingle();
       if (row == null) throw StateError('Profile not found for userId=$userId');
       return ProfileSummary.fromJson((row as Map).cast<String, dynamic>());
     } catch (e) {
@@ -96,7 +109,11 @@ class HomeRepository {
 
   Future<StreakSummary> fetchStreakSummary(String userId) async {
     try {
-      final row = await _client.from('streaks').select('current_streak,longest_streak').eq('user_id', userId).maybeSingle();
+      final row = await _client
+          .from('streaks')
+          .select('current_streak,longest_streak')
+          .eq('user_id', userId)
+          .maybeSingle();
       if (row == null) return const StreakSummary(currentStreak: 0, longestStreak: 0);
       return StreakSummary.fromJson((row as Map).cast<String, dynamic>());
     } catch (e) {

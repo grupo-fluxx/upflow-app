@@ -13,7 +13,8 @@ class OneSignalService {
   Future<void> initialize({required GoTrueClient supabaseAuth}) async {
     if (_initialized) return;
     if (!canInitialize) {
-      debugPrint('OneSignalService: skipped init (kIsWeb=$kIsWeb, appIdEmpty=${_appId.trim().isEmpty})');
+      debugPrint(
+          'OneSignalService: skipped init (kIsWeb=$kIsWeb, appIdEmpty=${_appId.trim().isEmpty})');
       _initialized = true;
       return;
     }

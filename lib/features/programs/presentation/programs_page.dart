@@ -77,11 +77,16 @@ class _ProgramsPageState extends ConsumerState<ProgramsPage> {
             Text('Destaques', style: text.titleMedium?.copyWith(color: cs.onSurface)),
             const SizedBox(height: 10),
             featuredAsync.when(
-              loading: () => const SizedBox(height: 170, child: Center(child: CircularProgressIndicator())),
-              error: (e, st) => _InlineError(message: 'Não foi possível carregar destaques.', details: e.toString(), onRetry: () => ref.invalidate(featuredProgramsProvider)),
+              loading: () =>
+                  const SizedBox(height: 170, child: Center(child: CircularProgressIndicator())),
+              error: (e, st) => _InlineError(
+                  message: 'Não foi possível carregar destaques.',
+                  details: e.toString(),
+                  onRetry: () => ref.invalidate(featuredProgramsProvider)),
               data: (items) {
                 if (items.isEmpty) {
-                  return Text('Nenhum programa em destaque ainda.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant));
+                  return Text('Nenhum programa em destaque ainda.',
+                      style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant));
                 }
                 return SizedBox(
                   height: 176,
@@ -91,7 +96,8 @@ class _ProgramsPageState extends ConsumerState<ProgramsPage> {
                     separatorBuilder: (_, __) => const SizedBox(width: 12),
                     itemBuilder: (context, i) => ProgramFeatureCard(
                       program: items[i],
-                      onTap: () => context.push(AppRoutePaths.program.replaceFirst(':id', items[i].id)),
+                      onTap: () =>
+                          context.push(AppRoutePaths.program.replaceFirst(':id', items[i].id)),
                     ),
                   ),
                 );
@@ -99,10 +105,17 @@ class _ProgramsPageState extends ConsumerState<ProgramsPage> {
             ),
             const SizedBox(height: 22),
             catalogAsync.when(
-              loading: () => const Padding(padding: EdgeInsets.only(top: 24), child: Center(child: CircularProgressIndicator())),
-              error: (e, st) => _InlineError(message: 'Não foi possível carregar programas.', details: e.toString(), onRetry: () => ref.invalidate(programCatalogControllerProvider)),
+              loading: () => const Padding(
+                  padding: EdgeInsets.only(top: 24),
+                  child: Center(child: CircularProgressIndicator())),
+              error: (e, st) => _InlineError(
+                  message: 'Não foi possível carregar programas.',
+                  details: e.toString(),
+                  onRetry: () => ref.invalidate(programCatalogControllerProvider)),
               data: (state) {
-                final heading = state.category == null ? 'Todos os programas' : 'Programas • ${_categories[state.category] ?? state.category}';
+                final heading = state.category == null
+                    ? 'Todos os programas'
+                    : 'Programas • ${_categories[state.category] ?? state.category}';
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -112,18 +125,26 @@ class _ProgramsPageState extends ConsumerState<ProgramsPage> {
                           padding: const EdgeInsets.only(bottom: 12),
                           child: ProgramListCard(
                             program: p,
-                            onTap: () => context.push(AppRoutePaths.program.replaceFirst(':id', p.id)),
+                            onTap: () =>
+                                context.push(AppRoutePaths.program.replaceFirst(':id', p.id)),
                           ),
                         )),
-                    if (state.isLoadingMore) const Padding(padding: EdgeInsets.only(top: 6, bottom: 8), child: Center(child: CircularProgressIndicator())),
-                    if (!state.hasMore && state.items.isNotEmpty) Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: Text('Fim da lista.', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
-                    ),
-                    if (state.items.isEmpty) Padding(
-                      padding: const EdgeInsets.only(top: 10),
-                      child: Text('Nenhum programa encontrado nessa categoria.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
-                    ),
+                    if (state.isLoadingMore)
+                      const Padding(
+                          padding: EdgeInsets.only(top: 6, bottom: 8),
+                          child: Center(child: CircularProgressIndicator())),
+                    if (!state.hasMore && state.items.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text('Fim da lista.',
+                            style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                      ),
+                    if (state.items.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: Text('Nenhum programa encontrado nessa categoria.',
+                            style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+                      ),
                   ],
                 );
               },
@@ -155,7 +176,10 @@ class _ProgramsHeroCard extends StatelessWidget {
               children: [
                 Text('Trilhas avançadas', style: text.titleLarge?.copyWith(color: cs.onPrimary)),
                 const SizedBox(height: 8),
-                Text('Programas temáticos para ir além do básico — com sequência, consistência e progresso.', style: text.bodyMedium?.copyWith(color: cs.onPrimary.withValues(alpha: 0.9), height: 1.4)),
+                Text(
+                    'Programas temáticos para ir além do básico — com sequência, consistência e progresso.',
+                    style: text.bodyMedium
+                        ?.copyWith(color: cs.onPrimary.withValues(alpha: 0.9), height: 1.4)),
               ],
             ),
           ),
@@ -163,7 +187,9 @@ class _ProgramsHeroCard extends StatelessWidget {
           Container(
             width: 54,
             height: 54,
-            decoration: BoxDecoration(color: cs.onPrimary.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(
+                color: cs.onPrimary.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(18)),
             child: Icon(Icons.auto_graph_rounded, color: cs.onPrimary, size: 28),
           ),
         ],
@@ -197,7 +223,9 @@ class _ProgramCategoryChipsState extends State<_ProgramCategoryChips> {
         ChoiceChip(
           label: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            child: Text('Tudo', style: text.labelLarge?.copyWith(color: selected == null ? cs.onPrimaryContainer : cs.onSurfaceVariant)),
+            child: Text('Tudo',
+                style: text.labelLarge?.copyWith(
+                    color: selected == null ? cs.onPrimaryContainer : cs.onSurfaceVariant)),
           ),
           selected: selected == null,
           onSelected: (_) {
@@ -213,7 +241,9 @@ class _ProgramCategoryChipsState extends State<_ProgramCategoryChips> {
           ChoiceChip(
             label: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              child: Text(entry.value, style: text.labelLarge?.copyWith(color: selected == entry.key ? cs.onPrimaryContainer : cs.onSurfaceVariant)),
+              child: Text(entry.value,
+                  style: text.labelLarge?.copyWith(
+                      color: selected == entry.key ? cs.onPrimaryContainer : cs.onSurfaceVariant)),
             ),
             selected: selected == entry.key,
             onSelected: (_) {
@@ -259,21 +289,31 @@ class ProgramFeatureCard extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(AppRadius.lg),
-                  gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [cs.primaryContainer, cs.surfaceContainerHighest]),
+                  gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [cs.primaryContainer, cs.surfaceContainerHighest]),
                 ),
                 child: Align(
                   alignment: Alignment.bottomLeft,
                   child: Padding(
                     padding: const EdgeInsets.all(12),
-                    child: Text(program.methodPillar ?? 'Método', style: text.labelLarge?.copyWith(color: cs.onPrimaryContainer)),
+                    child: Text(program.methodPillar ?? 'Método',
+                        style: text.labelLarge?.copyWith(color: cs.onPrimaryContainer)),
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 10),
-            Text(program.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.titleSmall?.copyWith(color: cs.onSurface)),
+            Text(program.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: text.titleSmall?.copyWith(color: cs.onSurface)),
             const SizedBox(height: 4),
-            Text(program.subtitle ?? _metaLine(program), maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+            Text(program.subtitle ?? _metaLine(program),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
             const SizedBox(height: 8),
             _AccessPill(accessType: program.accessType, priceLabel: program.priceLabel),
           ],
@@ -311,7 +351,10 @@ class ProgramListCard extends StatelessWidget {
               height: 54,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(18),
-                gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [cs.primaryContainer, cs.surfaceContainerHighest]),
+                gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [cs.primaryContainer, cs.surfaceContainerHighest]),
               ),
               child: Icon(Icons.map_rounded, color: cs.onPrimaryContainer),
             ),
@@ -320,9 +363,15 @@ class ProgramListCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(program.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                  Text(program.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.titleSmall?.copyWith(color: cs.onSurface)),
                   const SizedBox(height: 4),
-                  Text(_metaLine(program), maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                  Text(_metaLine(program),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                   const SizedBox(height: 8),
                   _AccessPill(accessType: program.accessType, priceLabel: program.priceLabel),
                 ],
@@ -364,7 +413,9 @@ class _AccessPill extends StatelessWidget {
     final bg = isPaid ? cs.tertiaryContainer : cs.primaryContainer;
     final fg = isPaid ? cs.onTertiaryContainer : cs.onPrimaryContainer;
 
-    final label = isPaid ? (priceLabel.isEmpty ? 'Compra avulsa' : 'Compra avulsa • $priceLabel') : 'Incluído na assinatura';
+    final label = isPaid
+        ? (priceLabel.isEmpty ? 'Compra avulsa' : 'Compra avulsa • $priceLabel')
+        : 'Incluído na assinatura';
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -388,7 +439,10 @@ class _InlineError extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.85))),
+      decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.85))),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

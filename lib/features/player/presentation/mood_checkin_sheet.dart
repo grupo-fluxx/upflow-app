@@ -9,7 +9,8 @@ class MoodCheckInSheet extends StatefulWidget {
       isScrollControlled: false,
       showDragHandle: true,
       backgroundColor: Theme.of(context).colorScheme.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       builder: (context) => const MoodCheckInSheet(),
     );
   }
@@ -40,14 +41,19 @@ class _MoodCheckInSheetState extends State<MoodCheckInSheet> {
             decoration: BoxDecoration(
               color: selected ? cs.primaryContainer : cs.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: selected ? cs.primary : cs.outlineVariant.withValues(alpha: 0.35)),
+              border: Border.all(
+                  color: selected ? cs.primary : cs.outlineVariant.withValues(alpha: 0.35)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(icon, color: selected ? cs.primary : cs.onSurfaceVariant, size: 20),
                 const SizedBox(height: 6),
-                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.labelMedium?.copyWith(color: selected ? cs.onPrimaryContainer : cs.onSurfaceVariant)),
+                Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.labelMedium
+                        ?.copyWith(color: selected ? cs.onPrimaryContainer : cs.onSurfaceVariant)),
               ],
             ),
           ),
@@ -61,9 +67,11 @@ class _MoodCheckInSheetState extends State<MoodCheckInSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Como você está se sentindo agora?', style: text.titleMedium?.copyWith(color: cs.onSurface)),
+          Text('Como você está se sentindo agora?',
+              style: text.titleMedium?.copyWith(color: cs.onSurface)),
           const SizedBox(height: 6),
-          Text('Esse check-in é rápido e melhora suas recomendações.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
+          Text('Esse check-in é rápido e melhora suas recomendações.',
+              style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
           const SizedBox(height: 14),
           Row(
             children: [

@@ -13,7 +13,14 @@ class OnboardingContextPage extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final state = ref.watch(onboardingControllerProvider);
 
-    const options = ['Trabalho remoto', 'Estudante', 'Mãe/Pai', 'Empreendedor', 'Escritório', 'Outro'];
+    const options = [
+      'Trabalho remoto',
+      'Estudante',
+      'Mãe/Pai',
+      'Empreendedor',
+      'Escritório',
+      'Outro'
+    ];
 
     return OnboardingScaffold(
       title: 'Seu contexto de vida',
@@ -29,8 +36,12 @@ class OnboardingContextPage extends ConsumerWidget {
                 FilterChip(
                   label: Text(option),
                   selected: state.lifeContexts.contains(option),
-                  onSelected: (_) => ref.read(onboardingControllerProvider.notifier).toggleLifeContext(option),
-                  labelStyle: TextStyle(color: state.lifeContexts.contains(option) ? cs.onPrimaryContainer : cs.onSurface),
+                  onSelected: (_) =>
+                      ref.read(onboardingControllerProvider.notifier).toggleLifeContext(option),
+                  labelStyle: TextStyle(
+                      color: state.lifeContexts.contains(option)
+                          ? cs.onPrimaryContainer
+                          : cs.onSurface),
                   selectedColor: cs.primaryContainer,
                   checkmarkColor: cs.primary,
                   side: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.25)),

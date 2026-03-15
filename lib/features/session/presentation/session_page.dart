@@ -37,7 +37,9 @@ class _SessionPageState extends ConsumerState<SessionPage> {
         final mood = await MoodCheckInSheet.show(context);
         if (!mounted) return;
 
-        await ref.read(audioPlayerControllerProvider.notifier).completeSession(moodAfter: mood, completed: true);
+        await ref
+            .read(audioPlayerControllerProvider.notifier)
+            .completeSession(moodAfter: mood, completed: true);
       });
     });
   }
@@ -73,9 +75,11 @@ class _SessionPageState extends ConsumerState<SessionPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Não foi possível abrir a sessão.', style: text.titleMedium?.copyWith(color: cs.onSurface)),
+              Text('Não foi possível abrir a sessão.',
+                  style: text.titleMedium?.copyWith(color: cs.onSurface)),
               const SizedBox(height: 8),
-              Text(e.toString(), style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
+              Text(e.toString(),
+                  style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () => ref.invalidate(sessionByIdProvider(widget.sessionId)),
@@ -125,10 +129,10 @@ class _SessionPageState extends ConsumerState<SessionPage> {
               ),
               if ((session.description ?? '').trim().isNotEmpty) ...[
                 const SizedBox(height: 10),
-                Text(session.description!, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
+                Text(session.description!,
+                    style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
               ],
               const SizedBox(height: 18),
-
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
@@ -143,15 +147,18 @@ class _SessionPageState extends ConsumerState<SessionPage> {
                       onChanged: !isCurrent
                           ? null
                           : (v) {
-                              final target = Duration(milliseconds: (v * duration.inMilliseconds).round());
+                              final target =
+                                  Duration(milliseconds: (v * duration.inMilliseconds).round());
                               player.seek(target);
                             },
                     ),
                     Row(
                       children: [
-                        Text(_format(position), style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
+                        Text(_format(position),
+                            style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
                         const Spacer(),
-                        Text(_format(duration), style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
+                        Text(_format(duration),
+                            style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -161,7 +168,8 @@ class _SessionPageState extends ConsumerState<SessionPage> {
                         IconButton(
                           tooltip: 'Voltar 15s',
                           onPressed: isCurrent ? player.rewind15 : null,
-                          icon: Icon(Icons.replay_10_rounded, color: isCurrent ? cs.onSurface : cs.outline),
+                          icon: Icon(Icons.replay_10_rounded,
+                              color: isCurrent ? cs.onSurface : cs.outline),
                         ),
                         FilledButton(
                           onPressed: () async {
@@ -187,22 +195,29 @@ class _SessionPageState extends ConsumerState<SessionPage> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(playerUi.isPlaying && isCurrent ? Icons.pause_rounded : Icons.play_arrow_rounded, color: cs.onPrimary),
+                              Icon(
+                                  playerUi.isPlaying && isCurrent
+                                      ? Icons.pause_rounded
+                                      : Icons.play_arrow_rounded,
+                                  color: cs.onPrimary),
                               const SizedBox(width: 8),
-                              Text(playerUi.isPlaying && isCurrent ? 'Pausar' : 'Tocar', style: TextStyle(color: cs.onPrimary)),
+                              Text(playerUi.isPlaying && isCurrent ? 'Pausar' : 'Tocar',
+                                  style: TextStyle(color: cs.onPrimary)),
                             ],
                           ),
                         ),
                         IconButton(
                           tooltip: 'Avançar 15s',
                           onPressed: isCurrent ? player.forward15 : null,
-                          icon: Icon(Icons.forward_10_rounded, color: isCurrent ? cs.onSurface : cs.outline),
+                          icon: Icon(Icons.forward_10_rounded,
+                              color: isCurrent ? cs.onSurface : cs.outline),
                         ),
                       ],
                     ),
                     if ((playerUi.errorMessage ?? '').isNotEmpty) ...[
                       const SizedBox(height: 12),
-                      Text(playerUi.errorMessage!, style: text.bodySmall?.copyWith(color: cs.error)),
+                      Text(playerUi.errorMessage!,
+                          style: text.bodySmall?.copyWith(color: cs.error)),
                     ],
                   ],
                 ),

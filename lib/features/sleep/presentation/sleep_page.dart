@@ -11,11 +11,15 @@ import 'package:upflow_1/features/sleep/presentation/sleep_timer_sheet.dart';
 import 'package:upflow_1/theme.dart';
 
 final _sleepStoriesProvider = FutureProvider<List<SessionRecord>>((ref) async {
-  return ref.watch(sessionRepositoryProvider).fetchList(type: 'sleep', orderBy: 'play_count', descending: true, limit: 20);
+  return ref
+      .watch(sessionRepositoryProvider)
+      .fetchList(type: 'sleep', orderBy: 'play_count', descending: true, limit: 20);
 });
 
 final _ambientSoundsProvider = FutureProvider<List<SessionRecord>>((ref) async {
-  return ref.watch(sessionRepositoryProvider).fetchList(type: 'ambient', orderBy: 'play_count', descending: true, limit: 20);
+  return ref
+      .watch(sessionRepositoryProvider)
+      .fetchList(type: 'ambient', orderBy: 'play_count', descending: true, limit: 20);
 });
 
 class SleepPage extends ConsumerWidget {
@@ -47,7 +51,9 @@ class SleepPage extends ConsumerWidget {
                           children: [
                             Text('Sono', style: text.titleLarge?.copyWith(color: cs.onSurface)),
                             const SizedBox(height: 4),
-                            Text('Desacelere. Histórias, sons e um ritual leve.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.3)),
+                            Text('Desacelere. Histórias, sons e um ritual leve.',
+                                style: text.bodyMedium
+                                    ?.copyWith(color: cs.onSurfaceVariant, height: 1.3)),
                           ],
                         ),
                       ),
@@ -68,29 +74,33 @@ class SleepPage extends ConsumerWidget {
                   const SizedBox(height: 14),
                   const _SleepHeroCard(),
                   const SizedBox(height: 18),
-                  const _SectionTitle(title: 'Histórias para dormir', subtitle: 'Guiadas e calmantes para o seu wind-down'),
+                  const _SectionTitle(
+                      title: 'Histórias para dormir',
+                      subtitle: 'Guiadas e calmantes para o seu wind-down'),
                 ],
               ),
             ),
           ),
-
-          SliverToBoxAdapter(child: _SessionRail(provider: _sleepStoriesProvider, icon: Icons.nightlight_round, badge: 'Sleep')),
-
+          SliverToBoxAdapter(
+              child: _SessionRail(
+                  provider: _sleepStoriesProvider, icon: Icons.nightlight_round, badge: 'Sleep')),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
             sliver: SliverToBoxAdapter(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const [
-                  _SectionTitle(title: 'Sons ambiente', subtitle: 'Chuva, oceano e ruídos suaves para relaxar'),
+                  _SectionTitle(
+                      title: 'Sons ambiente',
+                      subtitle: 'Chuva, oceano e ruídos suaves para relaxar'),
                   SizedBox(height: 10),
                 ],
               ),
             ),
           ),
-
-          SliverToBoxAdapter(child: _SessionRail(provider: _ambientSoundsProvider, icon: Icons.waves_rounded, badge: 'Ambient')),
-
+          SliverToBoxAdapter(
+              child: _SessionRail(
+                  provider: _ambientSoundsProvider, icon: Icons.waves_rounded, badge: 'Ambient')),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
             sliver: SliverToBoxAdapter(
@@ -120,13 +130,17 @@ class _SleepHeroCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(gradient: AppBrandColors.sleepGradient(cs), borderRadius: BorderRadius.circular(AppRadius.xl)),
+      decoration: BoxDecoration(
+          gradient: AppBrandColors.sleepGradient(cs),
+          borderRadius: BorderRadius.circular(AppRadius.xl)),
       child: Row(
         children: [
           Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(18)),
             child: const Icon(Icons.bedtime_rounded, color: Colors.white, size: 22),
           ),
           const SizedBox(width: 12),
@@ -134,9 +148,12 @@ class _SleepHeroCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Um descanso melhor começa agora', style: text.titleSmall?.copyWith(color: Colors.white)),
+                Text('Um descanso melhor começa agora',
+                    style: text.titleSmall?.copyWith(color: Colors.white)),
                 const SizedBox(height: 2),
-                Text('Escolha uma história ou um som ambiente e deixe tocar.', style: text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.88), height: 1.35)),
+                Text('Escolha uma história ou um som ambiente e deixe tocar.',
+                    style: text.bodySmall
+                        ?.copyWith(color: Colors.white.withValues(alpha: 0.88), height: 1.35)),
               ],
             ),
           ),
@@ -186,13 +203,17 @@ class _PillButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+        decoration: BoxDecoration(
+            color: cs.surface,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, color: cs.onSurface, size: 18),
             const SizedBox(width: 8),
-            Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: cs.onSurface)),
+            Text(label,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(color: cs.onSurface)),
           ],
         ),
       ),
@@ -222,12 +243,17 @@ class _SessionRail extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+            decoration: BoxDecoration(
+                color: cs.surface,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
             child: Row(
               children: [
                 Icon(Icons.warning_amber_rounded, color: cs.onSurfaceVariant),
                 const SizedBox(width: 8),
-                Expanded(child: Text('Não foi possível carregar agora.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
+                Expanded(
+                    child: Text('Não foi possível carregar agora.',
+                        style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
               ],
             ),
           ),
@@ -238,12 +264,17 @@ class _SessionRail extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+                decoration: BoxDecoration(
+                    color: cs.surface,
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
                 child: Row(
                   children: [
                     Icon(Icons.inbox_rounded, color: cs.onSurfaceVariant),
                     const SizedBox(width: 8),
-                    Expanded(child: Text('Sem conteúdo ainda.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
+                    Expanded(
+                        child: Text('Sem conteúdo ainda.',
+                            style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
                   ],
                 ),
               ),
@@ -267,7 +298,10 @@ class _SessionRail extends ConsumerWidget {
                 child: Container(
                   width: 220,
                   padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+                  decoration: BoxDecoration(
+                      color: cs.surface,
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
+                      border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -276,21 +310,32 @@ class _SessionRail extends ConsumerWidget {
                           Container(
                             width: 36,
                             height: 36,
-                            decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
+                            decoration: BoxDecoration(
+                                color: cs.primaryContainer,
+                                borderRadius: BorderRadius.circular(14)),
                             child: Icon(icon, color: cs.primary, size: 18),
                           ),
                           const Spacer(),
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                            decoration: BoxDecoration(color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(999)),
-                            child: Text(badge, style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
+                            decoration: BoxDecoration(
+                                color: cs.surfaceContainerHighest,
+                                borderRadius: BorderRadius.circular(999)),
+                            child: Text(badge,
+                                style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
                           ),
                         ],
                       ),
                       const SizedBox(height: 12),
-                      Text(s.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.titleSmall?.copyWith(color: cs.onSurface, height: 1.2)),
+                      Text(s.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.titleSmall?.copyWith(color: cs.onSurface, height: 1.2)),
                       const SizedBox(height: 6),
-                      Text('${minutes}min • ${s.narrator ?? 'Áudio'}', maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                      Text('${minutes}min • ${s.narrator ?? 'Áudio'}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                       const Spacer(),
                       Row(
                         children: [
@@ -323,13 +368,18 @@ class _RecentSleepLogsPanel extends ConsumerWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+      decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Expanded(child: Text('Últimas noites', style: text.titleSmall?.copyWith(color: cs.onSurface))),
+              Expanded(
+                  child: Text('Últimas noites',
+                      style: text.titleSmall?.copyWith(color: cs.onSurface))),
               TextButton(
                 onPressed: () => SleepLogSheet.show(context),
                 style: TextButton.styleFrom(foregroundColor: cs.primary),
@@ -343,25 +393,33 @@ class _RecentSleepLogsPanel extends ConsumerWidget {
               padding: const EdgeInsets.only(top: 10),
               child: Row(
                 children: [
-                  Container(width: 12, height: 12, decoration: BoxDecoration(color: cs.outlineVariant, shape: BoxShape.circle)),
+                  Container(
+                      width: 12,
+                      height: 12,
+                      decoration: BoxDecoration(color: cs.outlineVariant, shape: BoxShape.circle)),
                   const SizedBox(width: 10),
-                  Expanded(child: Text('Carregando…', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
+                  Expanded(
+                      child: Text('Carregando…',
+                          style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
                 ],
               ),
             ),
             error: (e, _) => Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: Text('Não foi possível carregar seus logs.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+              child: Text('Não foi possível carregar seus logs.',
+                  style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
             ),
             data: (items) {
               if (items.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.only(top: 10),
-                  child: Text('Registre sua primeira noite para ver estatísticas aqui.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
+                  child: Text('Registre sua primeira noite para ver estatísticas aqui.',
+                      style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
                 );
               }
 
-              String fmtDate(DateTime dt) => '${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')}';
+              String fmtDate(DateTime dt) =>
+                  '${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')}';
 
               final top = items.take(5).toList(growable: false);
 
@@ -402,13 +460,17 @@ class _SleepLogRow extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(16), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.6))),
+      decoration: BoxDecoration(
+          color: cs.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.6))),
       child: Row(
         children: [
           Container(
             width: 36,
             height: 36,
-            decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
+            decoration:
+                BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
             child: Icon(Icons.bedtime_outlined, color: cs.primary, size: 18),
           ),
           const SizedBox(width: 12),
@@ -418,7 +480,8 @@ class _SleepLogRow extends StatelessWidget {
               children: [
                 Text(date, style: text.titleSmall?.copyWith(color: cs.onSurface)),
                 const SizedBox(height: 2),
-                Text('$hText • qualidade $quality/5', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                Text('$hText • qualidade $quality/5',
+                    style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
               ],
             ),
           ),

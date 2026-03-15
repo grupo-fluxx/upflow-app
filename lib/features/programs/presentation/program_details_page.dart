@@ -34,11 +34,17 @@ class ProgramDetailsPage extends ConsumerWidget {
       ),
       body: programAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, st) => _ErrorBody(title: 'Não foi possível carregar o programa.', details: e.toString(), onRetry: () => ref.invalidate(programByIdProvider(programId))),
+        error: (e, st) => _ErrorBody(
+            title: 'Não foi possível carregar o programa.',
+            details: e.toString(),
+            onRetry: () => ref.invalidate(programByIdProvider(programId))),
         data: (program) {
           return scheduleAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, st) => _ErrorBody(title: 'Não foi possível carregar as sessões do programa.', details: e.toString(), onRetry: () => ref.invalidate(programScheduleProvider(programId))),
+            error: (e, st) => _ErrorBody(
+                title: 'Não foi possível carregar as sessões do programa.',
+                details: e.toString(),
+                onRetry: () => ref.invalidate(programScheduleProvider(programId))),
             data: (schedule) {
               final userStatus = statusAsync.asData?.value;
               final currentDay = userStatus?.currentDay ?? 1;
@@ -120,8 +126,13 @@ class ProgramDetailsPage extends ConsumerWidget {
                     const SizedBox(height: 10),
                     Container(
                       padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.85))),
-                      child: Text(program.scienceNote!, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
+                      decoration: BoxDecoration(
+                          color: cs.surface,
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
+                          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.85))),
+                      child: Text(program.scienceNote!,
+                          style:
+                              text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
                     ),
                   ],
                 ],
@@ -172,12 +183,18 @@ void _showComingSoonPurchase(BuildContext context) {
           children: [
             Row(
               children: [
-                Expanded(child: Text('Compra avulsa', style: text.titleLarge?.copyWith(color: cs.onSurface))),
-                IconButton(onPressed: () => context.pop(), icon: Icon(Icons.close_rounded, color: cs.onSurface)),
+                Expanded(
+                    child: Text('Compra avulsa',
+                        style: text.titleLarge?.copyWith(color: cs.onSurface))),
+                IconButton(
+                    onPressed: () => context.pop(),
+                    icon: Icon(Icons.close_rounded, color: cs.onSurface)),
               ],
             ),
             const SizedBox(height: 10),
-            Text('O fluxo de compra (RevenueCat/Hotmart) entra na Fase 9. Por enquanto, a UI já está pronta para encaixar o paywall.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
+            Text(
+                'O fluxo de compra (RevenueCat/Hotmart) entra na Fase 9. Por enquanto, a UI já está pronta para encaixar o paywall.',
+                style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => context.pop(),
@@ -213,26 +230,34 @@ class _ProgramHeaderCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(program.methodPillar ?? 'Método', style: text.labelLarge?.copyWith(color: cs.onPrimaryContainer)),
+          Text(program.methodPillar ?? 'Método',
+              style: text.labelLarge?.copyWith(color: cs.onPrimaryContainer)),
           const SizedBox(height: 10),
           Text(program.title, style: text.titleLarge?.copyWith(color: cs.onSurface)),
           if ((program.subtitle ?? '').trim().isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text(program.subtitle!, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
+            Text(program.subtitle!,
+                style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
           ],
           const SizedBox(height: 12),
           Wrap(
             spacing: 10,
             runSpacing: 10,
             children: [
-              _InfoPill(icon: Icons.calendar_month_rounded, label: program.durationDays == null ? 'Trilha' : '${program.durationDays} dias'),
-              if (program.totalSessions != null) _InfoPill(icon: Icons.queue_music_rounded, label: '${program.totalSessions} sessões'),
-              if ((program.difficulty ?? '').isNotEmpty) _InfoPill(icon: Icons.speed_rounded, label: program.difficulty!),
+              _InfoPill(
+                  icon: Icons.calendar_month_rounded,
+                  label: program.durationDays == null ? 'Trilha' : '${program.durationDays} dias'),
+              if (program.totalSessions != null)
+                _InfoPill(
+                    icon: Icons.queue_music_rounded, label: '${program.totalSessions} sessões'),
+              if ((program.difficulty ?? '').isNotEmpty)
+                _InfoPill(icon: Icons.speed_rounded, label: program.difficulty!),
             ],
           ),
           if ((program.description ?? '').trim().isNotEmpty) ...[
             const SizedBox(height: 12),
-            Text(program.description!, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
+            Text(program.description!,
+                style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
           ],
         ],
       ),
@@ -241,7 +266,13 @@ class _ProgramHeaderCard extends StatelessWidget {
 }
 
 class _ProgramCtas extends StatelessWidget {
-  const _ProgramCtas({required this.program, required this.status, required this.currentDay, required this.hasSchedule, required this.onStartOrContinue, required this.onUnlock});
+  const _ProgramCtas(
+      {required this.program,
+      required this.status,
+      required this.currentDay,
+      required this.hasSchedule,
+      required this.onStartOrContinue,
+      required this.onUnlock});
 
   final ProgramRecord program;
   final String? status;
@@ -280,14 +311,20 @@ class _ProgramCtas extends StatelessWidget {
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.85))),
+          decoration: BoxDecoration(
+              color: cs.surface,
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.85))),
           child: Row(
             children: [
-              Icon(isPaid ? Icons.lock_rounded : Icons.workspace_premium_rounded, color: cs.onSurfaceVariant),
+              Icon(isPaid ? Icons.lock_rounded : Icons.workspace_premium_rounded,
+                  color: cs.onSurfaceVariant),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  isPaid ? 'Este programa é compra avulsa.' : 'Este programa está incluído na assinatura.',
+                  isPaid
+                      ? 'Este programa é compra avulsa.'
+                      : 'Este programa está incluído na assinatura.',
                   style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4),
                 ),
               ),
@@ -306,7 +343,8 @@ class _ProgramCtas extends StatelessWidget {
 }
 
 class ProgramScheduleTile extends StatelessWidget {
-  const ProgramScheduleTile({super.key, required this.entry, required this.isNext, required this.onTap});
+  const ProgramScheduleTile(
+      {super.key, required this.entry, required this.isNext, required this.onTap});
 
   final ProgramScheduleEntry entry;
   final bool isNext;
@@ -330,7 +368,10 @@ class ProgramScheduleTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: cs.surface,
           borderRadius: BorderRadius.circular(AppRadius.lg),
-          border: Border.all(color: isNext ? cs.primary.withValues(alpha: 0.35) : cs.outlineVariant.withValues(alpha: 0.85)),
+          border: Border.all(
+              color: isNext
+                  ? cs.primary.withValues(alpha: 0.35)
+                  : cs.outlineVariant.withValues(alpha: 0.85)),
         ),
         child: Row(
           children: [
@@ -344,7 +385,8 @@ class ProgramScheduleTile extends StatelessWidget {
               child: Center(
                 child: Text(
                   '${entry.dayNumber}',
-                  style: text.titleSmall?.copyWith(color: isNext ? cs.onPrimaryContainer : cs.onSurfaceVariant),
+                  style: text.titleSmall
+                      ?.copyWith(color: isNext ? cs.onPrimaryContainer : cs.onSurfaceVariant),
                 ),
               ),
             ),
@@ -353,7 +395,10 @@ class ProgramScheduleTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(entry.session.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                  Text(entry.session.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.titleSmall?.copyWith(color: cs.onSurface)),
                   const SizedBox(height: 4),
                   Text(
                     '${entry.session.type} • ${_fmt(entry.session.durationSeconds)}',
@@ -386,7 +431,10 @@ class _InfoPill extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.85))),
+      decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.85))),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -420,7 +468,9 @@ class _ErrorBody extends StatelessWidget {
           const SizedBox(height: 8),
           Text(details, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
           const SizedBox(height: 16),
-          FilledButton(onPressed: onRetry, child: Text('Tentar novamente', style: TextStyle(color: cs.onPrimary))),
+          FilledButton(
+              onPressed: onRetry,
+              child: Text('Tentar novamente', style: TextStyle(color: cs.onPrimary))),
         ],
       ),
     );

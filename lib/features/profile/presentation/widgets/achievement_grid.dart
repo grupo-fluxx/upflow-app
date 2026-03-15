@@ -16,7 +16,8 @@ class AchievementGrid extends StatelessWidget {
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 0.95),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 0.95),
       itemCount: items.length,
       itemBuilder: (context, i) {
         final a = items[i];
@@ -37,7 +38,14 @@ class AchievementGrid extends StatelessWidget {
               children: [
                 Text(locked ? '🔒' : a.emoji, style: const TextStyle(fontSize: 26)),
                 const SizedBox(height: 8),
-                Text(a.title, style: text.labelSmall?.copyWith(color: locked ? cs.onSurfaceVariant.withValues(alpha: 0.75) : cs.onSurfaceVariant), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(a.title,
+                    style: text.labelSmall?.copyWith(
+                        color: locked
+                            ? cs.onSurfaceVariant.withValues(alpha: 0.75)
+                            : cs.onSurfaceVariant),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis),
               ],
             ),
           ),
@@ -56,7 +64,8 @@ class AchievementGrid extends StatelessWidget {
       isScrollControlled: true,
       builder: (context) {
         return Padding(
-          padding: EdgeInsets.only(left: 16, right: 16, bottom: 16 + MediaQuery.of(context).padding.bottom, top: 12),
+          padding: EdgeInsets.only(
+              left: 16, right: 16, bottom: 16 + MediaQuery.of(context).padding.bottom, top: 12),
           child: Container(
             decoration: BoxDecoration(
               color: cs.surface,
@@ -72,14 +81,17 @@ class AchievementGrid extends StatelessWidget {
                   children: [
                     Text(a.isUnlocked ? a.emoji : '🔒', style: const TextStyle(fontSize: 28)),
                     const SizedBox(width: 10),
-                    Expanded(child: Text(a.title, style: text.titleMedium?.copyWith(color: cs.onSurface))),
+                    Expanded(
+                        child:
+                            Text(a.title, style: text.titleMedium?.copyWith(color: cs.onSurface))),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Text(a.description, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
                 if (a.unlockedAt != null) ...[
                   const SizedBox(height: 10),
-                  Text('Desbloqueado em ${_formatDate(a.unlockedAt!)}', style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
+                  Text('Desbloqueado em ${_formatDate(a.unlockedAt!)}',
+                      style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
                 ],
                 const SizedBox(height: 14),
                 SizedBox(

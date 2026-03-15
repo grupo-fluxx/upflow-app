@@ -86,7 +86,8 @@ class _OnboardingPlanPageState extends ConsumerState<OnboardingPlanPage> {
       );
       if (!mounted) return;
       setState(() {
-        _error = 'Não conseguimos gerar seu plano. Verifique se o seed do catálogo está ok e tente novamente.';
+        _error =
+            'Não conseguimos gerar seu plano. Verifique se o seed do catálogo está ok e tente novamente.';
         _isDone = false;
       });
     }
@@ -126,10 +127,13 @@ class _OnboardingPlanPageState extends ConsumerState<OnboardingPlanPage> {
                     SizedBox(
                       width: 18,
                       height: 18,
-                      child: _isDone ? Icon(Icons.check_circle_rounded, color: cs.primary, size: 18) : CircularProgressIndicator(strokeWidth: 2.5, color: cs.primary),
+                      child: _isDone
+                          ? Icon(Icons.check_circle_rounded, color: cs.primary, size: 18)
+                          : CircularProgressIndicator(strokeWidth: 2.5, color: cs.primary),
                     ),
                     const SizedBox(width: 10),
-                    Text(_isDone ? 'Plano pronto' : 'Construindo…', style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                    Text(_isDone ? 'Plano pronto' : 'Construindo…',
+                        style: text.titleSmall?.copyWith(color: cs.onSurface)),
                   ],
                 ),
                 const SizedBox(height: 14),
@@ -139,7 +143,9 @@ class _OnboardingPlanPageState extends ConsumerState<OnboardingPlanPage> {
                   for (final l in visible)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
-                      child: Text(l, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
+                      child: Text(l,
+                          style:
+                              text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
                     ),
               ],
             ),
@@ -158,7 +164,9 @@ class _OnboardingPlanPageState extends ConsumerState<OnboardingPlanPage> {
                     day: (item['day'] as int?) ?? 1,
                     title: (item['title'] as String?) ?? 'Sessão',
                     minutes: (((item['duration_seconds'] as num?) ?? 60) / 60).round().clamp(1, 90),
-                    icon: ((item['type'] as String?) == 'micro') ? Icons.bolt_rounded : Icons.spa_rounded,
+                    icon: ((item['type'] as String?) == 'micro')
+                        ? Icons.bolt_rounded
+                        : Icons.spa_rounded,
                   ),
                   const SizedBox(height: 10),
                 ],
@@ -191,7 +199,8 @@ class _OnboardingPlanPageState extends ConsumerState<OnboardingPlanPage> {
 }
 
 class _PlanPreviewItem extends StatelessWidget {
-  const _PlanPreviewItem({required this.day, required this.title, required this.minutes, required this.icon});
+  const _PlanPreviewItem(
+      {required this.day, required this.title, required this.minutes, required this.icon});
 
   final int day;
   final String title;
@@ -215,7 +224,8 @@ class _PlanPreviewItem extends StatelessWidget {
           Container(
             width: 40,
             height: 40,
-            decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
+            decoration:
+                BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
             child: Icon(icon, color: cs.primary),
           ),
           const SizedBox(width: 12),

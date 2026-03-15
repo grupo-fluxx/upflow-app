@@ -135,21 +135,29 @@ ThemeData get lightTheme {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: scheme.surfaceContainerHighest,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: scheme.outlineVariant)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: scheme.outlineVariant)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: scheme.primary, width: 1.4)),
+      border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide(color: scheme.outlineVariant)),
+      enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide(color: scheme.outlineVariant)),
+      focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide(color: scheme.primary, width: 1.4)),
       labelStyle: TextStyle(color: scheme.onSurfaceVariant),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
-        shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+        shape:
+            WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
         padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 14)),
         textStyle: WidgetStatePropertyAll(_textTheme(scheme).labelLarge),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(
-        shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+        shape:
+            WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
         side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
         padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 14)),
         textStyle: WidgetStatePropertyAll(_textTheme(scheme).labelLarge),
@@ -218,21 +226,29 @@ ThemeData get darkTheme {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: scheme.surfaceContainerHighest,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: scheme.outlineVariant)),
-      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: scheme.outlineVariant)),
-      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: scheme.primary, width: 1.4)),
+      border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide(color: scheme.outlineVariant)),
+      enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide(color: scheme.outlineVariant)),
+      focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: BorderSide(color: scheme.primary, width: 1.4)),
       labelStyle: TextStyle(color: scheme.onSurfaceVariant),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: ButtonStyle(
-        shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+        shape:
+            WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
         padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 14)),
         textStyle: WidgetStatePropertyAll(_textTheme(scheme).labelLarge),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: ButtonStyle(
-        shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
+        shape:
+            WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
         side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
         padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16, vertical: 14)),
         textStyle: WidgetStatePropertyAll(_textTheme(scheme).labelLarge),
@@ -256,7 +272,8 @@ ThemeData get darkTheme {
 TextTheme _textTheme(ColorScheme scheme) {
   final base = GoogleFonts.interTextTheme();
   return base.copyWith(
-    headlineSmall: base.headlineSmall?.copyWith(fontWeight: FontWeight.w700, color: scheme.onSurface, height: 1.15),
+    headlineSmall: base.headlineSmall
+        ?.copyWith(fontWeight: FontWeight.w700, color: scheme.onSurface, height: 1.15),
     titleLarge: base.titleLarge?.copyWith(fontWeight: FontWeight.w700, color: scheme.onSurface),
     titleMedium: base.titleMedium?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSurface),
     titleSmall: base.titleSmall?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSurface),
@@ -264,6 +281,7 @@ TextTheme _textTheme(ColorScheme scheme) {
     bodyMedium: base.bodyMedium?.copyWith(color: scheme.onSurface, height: 1.5),
     bodySmall: base.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.45),
     labelLarge: base.labelLarge?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSurface),
-    labelSmall: base.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSurfaceVariant),
+    labelSmall:
+        base.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: scheme.onSurfaceVariant),
   );
 }

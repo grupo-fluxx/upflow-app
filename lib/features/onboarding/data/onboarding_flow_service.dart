@@ -10,7 +10,8 @@ class OnboardingFlowService {
 
   final SupabaseClient _client;
 
-  Future<void> upsertProfileAfterSignUp({required User user, required String email, required OnboardingState onboarding}) async {
+  Future<void> upsertProfileAfterSignUp(
+      {required User user, required String email, required OnboardingState onboarding}) async {
     try {
       final patch = onboarding.toProfilePatch(userId: user.id, email: email);
       await _client.from('profiles').upsert(patch);
@@ -22,7 +23,8 @@ class OnboardingFlowService {
         debugPrint('profiles upsert blocked by RLS (42501) during signup; skipping profile write.');
         return;
       }
-      debugPrint('upsertProfileAfterSignUp failed PostgrestException: ${e.message} (code=${e.code})');
+      debugPrint(
+          'upsertProfileAfterSignUp failed PostgrestException: ${e.message} (code=${e.code})');
       rethrow;
     } catch (e) {
       debugPrint('upsertProfileAfterSignUp failed: $e');
@@ -30,7 +32,8 @@ class OnboardingFlowService {
     }
   }
 
-  Future<List<Map<String, dynamic>>> _fetchCandidateSessions({required int maxDurationSeconds, required bool preferSleep, required bool isMicro}) async {
+  Future<List<Map<String, dynamic>>> _fetchCandidateSessions(
+      {required int maxDurationSeconds, required bool preferSleep, required bool isMicro}) async {
     var query = _client.from('sessions').select('id,title,duration_seconds,type,category');
 
     if (isMicro) {
@@ -47,21 +50,26 @@ class OnboardingFlowService {
     return (rows as List).cast<Map<String, dynamic>>();
   }
 
-  Future<({List<Map<String, dynamic>> order, List<Map<String, dynamic>> preview})> generateAndPersistPlan({required User user, required OnboardingState onboarding}) async {
+  Future<({List<Map<String, dynamic>> order, List<Map<String, dynamic>> preview})>
+      generateAndPersistPlan({required User user, required OnboardingState onboarding}) async {
     try {
       final maxDurationSeconds = (onboarding.sessionDurationMinutes * 60 * 1.3).round();
       final preferSleep = onboarding.primaryGoal == PrimaryGoal.sleepBetter;
 
-      final candidates = await _fetchCandidateSessions(maxDurationSeconds: maxDurationSeconds, preferSleep: preferSleep, isMicro: false);
-      final microCandidates = await _fetchCandidateSessions(maxDurationSeconds: maxDurationSeconds, preferSleep: preferSleep, isMicro: true);
+      final candidates = await _fetchCandidateSessions(
+          maxDurationSeconds: maxDurationSeconds, preferSleep: preferSleep, isMicro: false);
+      final microCandidates = await _fetchCandidateSessions(
+          maxDurationSeconds: maxDurationSeconds, preferSleep: preferSleep, isMicro: true);
 
       if (candidates.isEmpty) {
-        throw StateError('No sessions candidates found for plan generation (check seed data in sessions table).');
+        throw StateError(
+            'No sessions candidates found for plan generation (check seed data in sessions table).');
       }
 
       final rng = Random();
       final shuffled = [...candidates]..shuffle(rng);
-      final shuffledMicro = microCandidates.isEmpty ? <Map<String, dynamic>>[] : ([...microCandidates]..shuffle(rng));
+      final shuffledMicro =
+          microCandidates.isEmpty ? <Map<String, dynamic>>[] : ([...microCandidates]..shuffle(rng));
 
       final microDays = <int>{3, 6, 9, 12, 15, 18, 21};
       int cursor = 0;
@@ -95,26 +103,26 @@ class OnboardingFlowService {
       }
 
       final nowIso = DateTime.now().toUtc().toIso8601String();
-      final inserted = await _client
-          .from('user_plans')
-          .insert({
-            'user_id': user.id,
-            'plan_type': '21-day',
-            'sessions_order': sessionsOrder,
-            'current_day': 1,
-            'started_at': nowIso,
-            'status': 'active',
-          })
-          .select('id');
+      final inserted = await _client.from('user_plans').insert({
+        'user_id': user.id,
+        'plan_type': '21-day',
+        'sessions_order': sessionsOrder,
+        'current_day': 1,
+        'started_at': nowIso,
+        'status': 'active',
+      }).select('id');
 
       debugPrint('user_plans inserted: $inserted');
 
       try {
-        await _client.from('profiles').update({'onboarding_completed': true, 'updated_at': nowIso}).eq('id', user.id);
+        await _client
+            .from('profiles')
+            .update({'onboarding_completed': true, 'updated_at': nowIso}).eq('id', user.id);
         AppAuthCache.setOnboardingCompleted(userId: user.id, value: true);
       } on PostgrestException catch (e) {
         if (e.code == '42501') {
-          debugPrint('profiles update blocked by RLS (42501) when marking onboarding_completed; skipping.');
+          debugPrint(
+              'profiles update blocked by RLS (42501) when marking onboarding_completed; skipping.');
         } else {
           rethrow;
         }

@@ -49,7 +49,9 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
     }
 
     final onboarding = ref.read(onboardingControllerProvider);
-    if (onboarding.primaryGoal == null || onboarding.meditationExperience == null || onboarding.preferredTime == null) {
+    if (onboarding.primaryGoal == null ||
+        onboarding.meditationExperience == null ||
+        onboarding.preferredTime == null) {
       _showError(l10n.finishOnboardingChoices);
       return;
     }
@@ -60,7 +62,9 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
 
     try {
       final auth = ref.read(authControllerProvider.notifier);
-      final User user = _isLogin ? await auth.signInWithEmail(email: email, password: password) : await auth.signUpWithEmail(email: email, password: password);
+      final User user = _isLogin
+          ? await auth.signInWithEmail(email: email, password: password)
+          : await auth.signUpWithEmail(email: email, password: password);
 
       await ref.read(analyticsServiceProvider).capture(
         _isLogin ? AnalyticsEvents.authLogin : AnalyticsEvents.authSignup,
@@ -145,9 +149,12 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
           const SizedBox(height: 12),
           SwitchListTile.adaptive(
             value: onboarding.hasAcceptedTerms,
-            onChanged: authUi.isLoading ? null : (v) => ref.read(onboardingControllerProvider.notifier).setHasAcceptedTerms(v),
+            onChanged: authUi.isLoading
+                ? null
+                : (v) => ref.read(onboardingControllerProvider.notifier).setHasAcceptedTerms(v),
             contentPadding: EdgeInsets.zero,
-            title: LegalAcceptanceText(onOpenUrl: (uri) => _openUri(uri, fallbackMessage: l10n.openLinkFailed),
+            title: LegalAcceptanceText(
+              onOpenUrl: (uri) => _openUri(uri, fallbackMessage: l10n.openLinkFailed),
               style: TextStyle(color: cs.onSurface),
               secondaryStyle: TextStyle(color: cs.primary, fontWeight: FontWeight.w600),
             ),
@@ -159,8 +166,10 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
             height: 52,
             child: FilledButton.icon(
               onPressed: authUi.isLoading ? null : _submit,
-              icon: Icon(_isLogin ? Icons.login_rounded : Icons.lock_open_rounded, color: cs.onPrimary),
-              label: Text(_isLogin ? l10n.loginAndContinue : l10n.signupAndContinue, style: TextStyle(color: cs.onPrimary)),
+              icon: Icon(_isLogin ? Icons.login_rounded : Icons.lock_open_rounded,
+                  color: cs.onPrimary),
+              label: Text(_isLogin ? l10n.loginAndContinue : l10n.signupAndContinue,
+                  style: TextStyle(color: cs.onPrimary)),
             ),
           ),
           const SizedBox(height: 10),
@@ -172,7 +181,9 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
                   ? null
                   : () async {
                       try {
-                        await ref.read(analyticsServiceProvider).capture(AnalyticsEvents.authGoogleStart);
+                        await ref
+                            .read(analyticsServiceProvider)
+                            .capture(AnalyticsEvents.authGoogleStart);
                         await ref.read(authControllerProvider.notifier).signInWithGoogle();
                       } catch (e) {
                         debugPrint('Google sign-in failed: $e');
@@ -186,21 +197,24 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
           const SizedBox(height: 12),
           TextButton(
             onPressed: authUi.isLoading ? null : () => setState(() => _isLogin = !_isLogin),
-            child: Text(_isLogin ? l10n.noAccountCreate : l10n.haveAccountLogin, style: TextStyle(color: cs.primary)),
+            child: Text(_isLogin ? l10n.noAccountCreate : l10n.haveAccountLogin,
+                style: TextStyle(color: cs.primary)),
           ),
           const SizedBox(height: 16),
           SizedBox(
             width: double.infinity,
             height: 48,
             child: OutlinedButton.icon(
-              onPressed: authUi.isLoading ? null : () => context.go(AppRoutePaths.onboardingDuration),
+              onPressed:
+                  authUi.isLoading ? null : () => context.go(AppRoutePaths.onboardingDuration),
               icon: Icon(Icons.arrow_back_rounded, color: cs.primary),
               label: Text(l10n.back, style: TextStyle(color: cs.primary)),
             ),
           ),
           if (authUi.isLoading) ...[
             const SizedBox(height: 16),
-            LinearProgressIndicator(color: cs.primary, backgroundColor: cs.primary.withValues(alpha: 0.12)),
+            LinearProgressIndicator(
+                color: cs.primary, backgroundColor: cs.primary.withValues(alpha: 0.12)),
           ],
         ],
       ),
@@ -209,7 +223,8 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
 }
 
 class LegalAcceptanceText extends StatelessWidget {
-  const LegalAcceptanceText({super.key, required this.onOpenUrl, required this.style, required this.secondaryStyle});
+  const LegalAcceptanceText(
+      {super.key, required this.onOpenUrl, required this.style, required this.secondaryStyle});
 
   final ValueChanged<Uri> onOpenUrl;
   final TextStyle style;
@@ -228,15 +243,21 @@ class LegalAcceptanceText extends StatelessWidget {
       runSpacing: 0,
       children: [
         Text('${l10n.acceptLegalPrefix} ', style: style),
-        _LinkText(label: l10n.termsOfUse, style: secondaryStyle, onTap: () {
-          final uri = Uri.tryParse(_termsUrl);
-          if (uri != null) onOpenUrl(uri);
-        }),
+        _LinkText(
+            label: l10n.termsOfUse,
+            style: secondaryStyle,
+            onTap: () {
+              final uri = Uri.tryParse(_termsUrl);
+              if (uri != null) onOpenUrl(uri);
+            }),
         Text(' ${l10n.and} ', style: style),
-        _LinkText(label: l10n.privacyPolicy, style: secondaryStyle, onTap: () {
-          final uri = Uri.tryParse(_privacyUrl);
-          if (uri != null) onOpenUrl(uri);
-        }),
+        _LinkText(
+            label: l10n.privacyPolicy,
+            style: secondaryStyle,
+            onTap: () {
+              final uri = Uri.tryParse(_privacyUrl);
+              if (uri != null) onOpenUrl(uri);
+            }),
       ],
     );
   }
@@ -254,7 +275,8 @@ class _LinkText extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       overlayColor: WidgetStatePropertyAll(Colors.transparent),
-      child: Text(label, style: style.copyWith(decoration: TextDecoration.underline, decorationThickness: 1.2)),
+      child: Text(label,
+          style: style.copyWith(decoration: TextDecoration.underline, decorationThickness: 1.2)),
     );
   }
 }

@@ -22,11 +22,20 @@ class OnboardingExperiencePage extends ConsumerWidget {
       subtitle: 'Prometo: isso não é teste. É só para calibrar o começo.',
       body: Column(
         children: [
-          _OptionTile(title: 'Nunca tentei', icon: Icons.looks_one_rounded, onTap: () => select(MeditationExperience.never)),
+          _OptionTile(
+              title: 'Nunca tentei',
+              icon: Icons.looks_one_rounded,
+              onTap: () => select(MeditationExperience.never)),
           const SizedBox(height: 12),
-          _OptionTile(title: 'Tentei, mas parei', icon: Icons.looks_two_rounded, onTap: () => select(MeditationExperience.triedButStopped)),
+          _OptionTile(
+              title: 'Tentei, mas parei',
+              icon: Icons.looks_two_rounded,
+              onTap: () => select(MeditationExperience.triedButStopped)),
           const SizedBox(height: 12),
-          _OptionTile(title: 'Pratico às vezes', icon: Icons.looks_3_rounded, onTap: () => select(MeditationExperience.sometimes)),
+          _OptionTile(
+              title: 'Pratico às vezes',
+              icon: Icons.looks_3_rounded,
+              onTap: () => select(MeditationExperience.sometimes)),
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
@@ -70,7 +79,8 @@ class _OptionTile extends StatelessWidget {
             Container(
               width: 46,
               height: 46,
-              decoration: BoxDecoration(color: cs.secondaryContainer, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: cs.secondaryContainer, borderRadius: BorderRadius.circular(16)),
               child: Icon(icon, color: cs.onSecondaryContainer),
             ),
             const SizedBox(width: 14),

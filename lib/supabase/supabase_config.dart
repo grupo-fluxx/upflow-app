@@ -11,7 +11,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// - See lib/supabase/connection_pooling_guide.md for setup instructions
 class SupabaseConfig {
   static const String supabaseUrl = 'https://htdhpvomjejvjhoiqorz.supabase.co';
-  static const String anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0ZGhwdm9tamVqdmpob2lxb3J6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0OTcwNzEsImV4cCI6MjA4OTA3MzA3MX0.K4qEmL5Nka9_orEkppQ8x-1Aw7oj89j8KD-LFcpBVG0';
+  static const String anonKey =
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0ZGhwdm9tamVqdmpob2lxb3J6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0OTcwNzEsImV4cCI6MjA4OTA3MzA3MX0.K4qEmL5Nka9_orEkppQ8x-1Aw7oj89j8KD-LFcpBVG0';
 
   static Future<void> initialize() async {
     await Supabase.initialize(url: supabaseUrl, anonKey: anonKey, debug: kDebugMode);
@@ -142,8 +143,7 @@ class SupabaseService {
   }
 
   /// Get direct table reference for complex queries
-  static SupabaseQueryBuilder from(String table) =>
-      SupabaseConfig.client.from(table);
+  static SupabaseQueryBuilder from(String table) => SupabaseConfig.client.from(table);
 
   /// Handle database errors
   static String _handleDatabaseError(

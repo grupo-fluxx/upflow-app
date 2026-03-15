@@ -25,7 +25,8 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
   int _quality = 3;
   bool _saving = false;
 
-  Future<void> _pickDateTime({required DateTime initial, required ValueChanged<DateTime> onPicked}) async {
+  Future<void> _pickDateTime(
+      {required DateTime initial, required ValueChanged<DateTime> onPicked}) async {
     final date = await showDatePicker(
       context: context,
       initialDate: DateTime(initial.year, initial.month, initial.day),
@@ -34,7 +35,8 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
     );
     if (date == null || !mounted) return;
 
-    final time = await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(initial));
+    final time =
+        await showTimePicker(context: context, initialTime: TimeOfDay.fromDateTime(initial));
     if (time == null || !mounted) return;
 
     onPicked(DateTime(date.year, date.month, date.day, time.hour, time.minute));
@@ -73,13 +75,15 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                 child: Container(
                   width: 40,
                   height: 4,
-                  decoration: BoxDecoration(color: cs.outlineVariant, borderRadius: BorderRadius.circular(99)),
+                  decoration: BoxDecoration(
+                      color: cs.outlineVariant, borderRadius: BorderRadius.circular(99)),
                 ),
               ),
               const SizedBox(height: 14),
               Text('Registrar noite', style: text.titleMedium?.copyWith(color: cs.onSurface)),
               const SizedBox(height: 6),
-              Text('Acompanhe consistência e qualidade do seu sono.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
+              Text('Acompanhe consistência e qualidade do seu sono.',
+                  style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
               const SizedBox(height: 18),
               Expanded(
                 child: SingleChildScrollView(
@@ -91,14 +95,16 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                         icon: Icons.nights_stay_rounded,
                         label: 'Dormiu',
                         value: fmt(_sleepTime),
-                        onTap: () => _pickDateTime(initial: _sleepTime, onPicked: (dt) => setState(() => _sleepTime = dt)),
+                        onTap: () => _pickDateTime(
+                            initial: _sleepTime, onPicked: (dt) => setState(() => _sleepTime = dt)),
                       ),
                       const SizedBox(height: 10),
                       _InfoTile(
                         icon: Icons.wb_sunny_rounded,
                         label: 'Acordou',
                         value: fmt(_wakeTime),
-                        onTap: () => _pickDateTime(initial: _wakeTime, onPicked: (dt) => setState(() => _wakeTime = dt)),
+                        onTap: () => _pickDateTime(
+                            initial: _wakeTime, onPicked: (dt) => setState(() => _wakeTime = dt)),
                       ),
                       const SizedBox(height: 16),
                       Text('Qualidade', style: text.titleSmall?.copyWith(color: cs.onSurface)),
@@ -117,11 +123,21 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(vertical: 12),
                                     decoration: BoxDecoration(
-                                      color: _quality == i ? cs.primaryContainer : cs.surfaceContainerHighest,
+                                      color: _quality == i
+                                          ? cs.primaryContainer
+                                          : cs.surfaceContainerHighest,
                                       borderRadius: BorderRadius.circular(14),
-                                      border: Border.all(color: _quality == i ? cs.primary.withValues(alpha: 0.35) : cs.outlineVariant.withValues(alpha: 0.7)),
+                                      border: Border.all(
+                                          color: _quality == i
+                                              ? cs.primary.withValues(alpha: 0.35)
+                                              : cs.outlineVariant.withValues(alpha: 0.7)),
                                     ),
-                                    child: Center(child: Text(i.toString(), style: text.titleSmall?.copyWith(color: _quality == i ? cs.onPrimaryContainer : cs.onSurface))),
+                                    child: Center(
+                                        child: Text(i.toString(),
+                                            style: text.titleSmall?.copyWith(
+                                                color: _quality == i
+                                                    ? cs.onPrimaryContainer
+                                                    : cs.onSurface))),
                                   ),
                                 ),
                               ),
@@ -129,7 +145,10 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                         ],
                       ),
                       const SizedBox(height: 18),
-                      if (_saving) const Center(child: Padding(padding: EdgeInsets.all(8), child: CircularProgressIndicator())),
+                      if (_saving)
+                        const Center(
+                            child: Padding(
+                                padding: EdgeInsets.all(8), child: CircularProgressIndicator())),
                       const SizedBox(height: 8),
                     ],
                   ),
@@ -154,14 +173,19 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
 
                               setState(() => _saving = true);
                               try {
-                                await ref.read(sleepRepositoryProvider).addSleepLog(userId: userId, sleepTime: _sleepTime, wakeTime: _wakeTime, quality: _quality);
+                                await ref.read(sleepRepositoryProvider).addSleepLog(
+                                    userId: userId,
+                                    sleepTime: _sleepTime,
+                                    wakeTime: _wakeTime,
+                                    quality: _quality);
                                 ref.invalidate(recentSleepLogsProvider);
                                 if (!mounted) return;
                                 Navigator.of(context).pop();
                               } catch (e) {
                                 debugPrint('SleepLogSheet save failed: $e');
                                 if (!mounted) return;
-                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Não foi possível salvar agora.')));
+                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                                    content: Text('Não foi possível salvar agora.')));
                               } finally {
                                 if (mounted) setState(() => _saving = false);
                               }
@@ -181,7 +205,8 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
 }
 
 class _InfoTile extends StatelessWidget {
-  const _InfoTile({required this.icon, required this.label, required this.value, required this.onTap});
+  const _InfoTile(
+      {required this.icon, required this.label, required this.value, required this.onTap});
 
   final IconData icon;
   final String label;
@@ -210,7 +235,8 @@ class _InfoTile extends StatelessWidget {
             Container(
               width: 40,
               height: 40,
-              decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: cs.primaryContainer, borderRadius: BorderRadius.circular(16)),
               child: Icon(icon, color: cs.primary, size: 20),
             ),
             const SizedBox(width: 12),

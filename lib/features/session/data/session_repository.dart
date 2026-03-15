@@ -56,7 +56,8 @@ class SessionRepository {
     try {
       final row = await _client
           .from('sessions')
-          .select('id,title,description,narrator,audio_url,thumbnail_url,duration_seconds,type,category')
+          .select(
+              'id,title,description,narrator,audio_url,thumbnail_url,duration_seconds,type,category')
           .eq('id', id)
           .maybeSingle();
 
@@ -68,9 +69,16 @@ class SessionRepository {
     }
   }
 
-  Future<List<SessionRecord>> fetchList({String? type, String? category, int offset = 0, int limit = 20, String orderBy = 'created_at', bool descending = true}) async {
+  Future<List<SessionRecord>> fetchList(
+      {String? type,
+      String? category,
+      int offset = 0,
+      int limit = 20,
+      String orderBy = 'created_at',
+      bool descending = true}) async {
     try {
-      dynamic query = _client.from('sessions').select('id,title,description,narrator,audio_url,thumbnail_url,duration_seconds,type,category');
+      dynamic query = _client.from('sessions').select(
+          'id,title,description,narrator,audio_url,thumbnail_url,duration_seconds,type,category');
       if (type != null) query = query.eq('type', type);
       if (category != null) query = query.eq('category', category);
       query = query.order(orderBy, ascending: !descending).range(offset, offset + limit - 1);

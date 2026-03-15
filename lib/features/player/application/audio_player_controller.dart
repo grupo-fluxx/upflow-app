@@ -91,15 +91,18 @@ class AudioPlayerUiState {
       bufferedPosition: bufferedPosition ?? this.bufferedPosition,
       errorMessage: clearError ? null : (errorMessage ?? this.errorMessage),
       startedAt: startedAt ?? this.startedAt,
-      lastCompletedSessionId: clearCompletion ? null : (lastCompletedSessionId ?? this.lastCompletedSessionId),
+      lastCompletedSessionId:
+          clearCompletion ? null : (lastCompletedSessionId ?? this.lastCompletedSessionId),
       lastCompletionAt: clearCompletion ? null : (lastCompletionAt ?? this.lastCompletionAt),
       sleepTimerEndsAt: clearSleepTimer ? null : (sleepTimerEndsAt ?? this.sleepTimerEndsAt),
-      sleepTimerRemaining: clearSleepTimer ? Duration.zero : (sleepTimerRemaining ?? this.sleepTimerRemaining),
+      sleepTimerRemaining:
+          clearSleepTimer ? Duration.zero : (sleepTimerRemaining ?? this.sleepTimerRemaining),
     );
   }
 }
 
-final audioPlayerControllerProvider = NotifierProvider<AudioPlayerController, AudioPlayerUiState>(AudioPlayerController.new);
+final audioPlayerControllerProvider =
+    NotifierProvider<AudioPlayerController, AudioPlayerUiState>(AudioPlayerController.new);
 
 class AudioPlayerController extends Notifier<AudioPlayerUiState> {
   final _player = AudioPlayer();
@@ -136,7 +139,8 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
     });
 
     _stateSub = _player.playerStateStream.listen((ps) {
-      final buffering = ps.processingState == ProcessingState.loading || ps.processingState == ProcessingState.buffering;
+      final buffering = ps.processingState == ProcessingState.loading ||
+          ps.processingState == ProcessingState.buffering;
       final playing = ps.playing;
       state = state.copyWith(isBuffering: buffering, isPlaying: playing);
 
@@ -187,12 +191,18 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
     if (state.current?.sessionId == meta.sessionId && _player.audioSource != null) return;
 
     try {
-      state = state.copyWith(current: meta, isBuffering: true, clearError: true, startedAt: DateTime.now(), clearCompletion: true);
+      state = state.copyWith(
+          current: meta,
+          isBuffering: true,
+          clearError: true,
+          startedAt: DateTime.now(),
+          clearCompletion: true);
       await _player.setUrl(meta.audioUrl);
       state = state.copyWith(isBuffering: false);
     } catch (e) {
       debugPrint('AudioPlayerController.load failed: $e');
-      state = state.copyWith(isBuffering: false, errorMessage: 'Não foi possível carregar o áudio.');
+      state =
+          state.copyWith(isBuffering: false, errorMessage: 'Não foi possível carregar o áudio.');
       rethrow;
     }
   }
@@ -282,7 +292,8 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
         },
       );
 
-      state = state.copyWith(lastCompletedSessionId: current.sessionId, lastCompletionAt: completedAt);
+      state =
+          state.copyWith(lastCompletedSessionId: current.sessionId, lastCompletionAt: completedAt);
     } catch (e) {
       debugPrint('completeSession RPC failed: $e');
       state = state.copyWith(errorMessage: 'Não foi possível salvar sua sessão agora.');
@@ -294,7 +305,8 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
     if (current == null) return;
 
     // Dispara o gatilho: a UI decide quando abrir o mood check-in.
-    state = state.copyWith(lastCompletedSessionId: current.sessionId, lastCompletionAt: DateTime.now());
+    state =
+        state.copyWith(lastCompletedSessionId: current.sessionId, lastCompletionAt: DateTime.now());
   }
 }
 

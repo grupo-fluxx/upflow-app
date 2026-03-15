@@ -89,27 +89,35 @@ class _ProgressTab extends ConsumerWidget {
           profileAsync.when(
             data: (p) => _ProfileHero(name: p.name ?? 'Sua jornada', primaryGoal: p.primaryGoal),
             loading: () => _SkeletonHero(),
-            error: (e, _) => _ErrorCard(message: 'Não foi possível carregar seu perfil.', details: e.toString()),
+            error: (e, _) =>
+                _ErrorCard(message: 'Não foi possível carregar seu perfil.', details: e.toString()),
           ),
           const SizedBox(height: 14),
-
           Text('Seu ritmo', style: text.titleMedium?.copyWith(color: cs.onSurface)),
           const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
                 child: streakAsync.when(
-                  data: (s) => ProfileStatCard(icon: Icons.local_fire_department_rounded, label: 'Streak atual', value: '${s.currentStreak} dias'),
+                  data: (s) => ProfileStatCard(
+                      icon: Icons.local_fire_department_rounded,
+                      label: 'Streak atual',
+                      value: '${s.currentStreak} dias'),
                   loading: () => const _LoadingStatCard(),
-                  error: (e, _) => ProfileStatCard(icon: Icons.local_fire_department_rounded, label: 'Streak atual', value: '—'),
+                  error: (e, _) => ProfileStatCard(
+                      icon: Icons.local_fire_department_rounded, label: 'Streak atual', value: '—'),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: streakAsync.when(
-                  data: (s) => ProfileStatCard(icon: Icons.emoji_events_rounded, label: 'Maior streak', value: '${s.longestStreak} dias'),
+                  data: (s) => ProfileStatCard(
+                      icon: Icons.emoji_events_rounded,
+                      label: 'Maior streak',
+                      value: '${s.longestStreak} dias'),
                   loading: () => const _LoadingStatCard(),
-                  error: (e, _) => ProfileStatCard(icon: Icons.emoji_events_rounded, label: 'Maior streak', value: '—'),
+                  error: (e, _) => ProfileStatCard(
+                      icon: Icons.emoji_events_rounded, label: 'Maior streak', value: '—'),
                 ),
               ),
             ],
@@ -118,15 +126,27 @@ class _ProgressTab extends ConsumerWidget {
           statsAsync.when(
             data: (s) => Row(
               children: [
-                Expanded(child: ProfileStatCard(icon: Icons.play_circle_fill_rounded, label: 'Sessões concluídas', value: '${s.totalCompletedSessions}')),
+                Expanded(
+                    child: ProfileStatCard(
+                        icon: Icons.play_circle_fill_rounded,
+                        label: 'Sessões concluídas',
+                        value: '${s.totalCompletedSessions}')),
                 const SizedBox(width: 12),
-                Expanded(child: ProfileStatCard(icon: Icons.schedule_rounded, label: 'Tempo praticado', value: '${s.totalMinutes} min')),
+                Expanded(
+                    child: ProfileStatCard(
+                        icon: Icons.schedule_rounded,
+                        label: 'Tempo praticado',
+                        value: '${s.totalMinutes} min')),
               ],
             ),
-            loading: () => const Row(children: [Expanded(child: _LoadingStatCard()), SizedBox(width: 12), Expanded(child: _LoadingStatCard())]),
-            error: (e, _) => _ErrorCard(message: 'Não foi possível carregar seus stats.', details: e.toString()),
+            loading: () => const Row(children: [
+              Expanded(child: _LoadingStatCard()),
+              SizedBox(width: 12),
+              Expanded(child: _LoadingStatCard())
+            ]),
+            error: (e, _) =>
+                _ErrorCard(message: 'Não foi possível carregar seus stats.', details: e.toString()),
           ),
-
           const SizedBox(height: 18),
           Text('Humor (últimos 7 dias)', style: text.titleMedium?.copyWith(color: cs.onSurface)),
           const SizedBox(height: 10),
@@ -140,37 +160,42 @@ class _ProgressTab extends ConsumerWidget {
             child: moodSeriesAsync.when(
               data: (points) {
                 if (points.isEmpty) {
-                  return Text('Faça o check-in de humor ao concluir uma sessão para ver o gráfico aqui.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant));
+                  return Text(
+                      'Faça o check-in de humor ao concluir uma sessão para ver o gráfico aqui.',
+                      style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant));
                 }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     MoodSparkline(points: points),
                     const SizedBox(height: 8),
-                    Text('Escala de 1 (baixo) a 5 (alto).', style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
+                    Text('Escala de 1 (baixo) a 5 (alto).',
+                        style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
                   ],
                 );
               },
               loading: () => const _LoadingBox(height: 110),
-              error: (e, _) => _ErrorInline(message: 'Não foi possível carregar o gráfico.', details: e.toString()),
+              error: (e, _) => _ErrorInline(
+                  message: 'Não foi possível carregar o gráfico.', details: e.toString()),
             ),
           ),
-
           const SizedBox(height: 14),
           insightsAsync.when(
             data: (insights) => _InsightCard(insights: insights),
             loading: () => const _LoadingBox(height: 106),
             error: (e, _) => const SizedBox.shrink(),
           ),
-
           const SizedBox(height: 18),
           Row(
             children: [
-              Expanded(child: Text('Conquistas', style: text.titleMedium?.copyWith(color: cs.onSurface))),
+              Expanded(
+                  child:
+                      Text('Conquistas', style: text.titleMedium?.copyWith(color: cs.onSurface))),
               achievementsAsync.when(
                 data: (items) {
                   final unlocked = items.where((e) => e.isUnlocked).length;
-                  return Text('$unlocked/${items.length}', style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant));
+                  return Text('$unlocked/${items.length}',
+                      style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant));
                 },
                 loading: () => const SizedBox.shrink(),
                 error: (e, _) => const SizedBox.shrink(),
@@ -180,11 +205,14 @@ class _ProgressTab extends ConsumerWidget {
           const SizedBox(height: 10),
           achievementsAsync.when(
             data: (items) {
-              if (items.isEmpty) return Text('Sem conquistas configuradas ainda.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant));
+              if (items.isEmpty)
+                return Text('Sem conquistas configuradas ainda.',
+                    style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant));
               return AchievementGrid(items: items);
             },
             loading: () => const _LoadingBox(height: 220),
-            error: (e, _) => _ErrorInline(message: 'Não foi possível carregar as conquistas.', details: e.toString()),
+            error: (e, _) => _ErrorInline(
+                message: 'Não foi possível carregar as conquistas.', details: e.toString()),
           ),
         ],
       ),
@@ -201,7 +229,8 @@ class _AccountTab extends ConsumerWidget {
     final user = SupabaseConfig.auth.currentUser;
     if (user == null) {
       return Center(
-        child: Text('Faça login para ver sua conta.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+        child: Text('Faça login para ver sua conta.',
+            style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
       );
     }
 
@@ -236,11 +265,14 @@ class _AccountTab extends ConsumerWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Notificações', style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                                Text('Notificações',
+                                    style: text.titleSmall?.copyWith(color: cs.onSurface)),
                                 const SizedBox(height: 2),
                                 Text(
                                   p.notificationEnabled
-                                      ? (p.notificationTime == null ? 'Defina um horário para receber lembretes diários.' : 'Horário: ${p.notificationTime}')
+                                      ? (p.notificationTime == null
+                                          ? 'Defina um horário para receber lembretes diários.'
+                                          : 'Horário: ${p.notificationTime}')
                                       : 'Ative para receber lembretes diários.',
                                   style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                                 ),
@@ -260,7 +292,8 @@ class _AccountTab extends ConsumerWidget {
                               } catch (e) {
                                 debugPrint('Failed to update notifications: $e');
                                 if (!context.mounted) return;
-                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Não foi possível salvar agora.')));
+                                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                                    content: Text('Não foi possível salvar agora.')));
                               }
                             },
                           ),
@@ -282,7 +315,8 @@ class _AccountTab extends ConsumerWidget {
                             } catch (e) {
                               debugPrint('Failed to update notification time: $e');
                               if (!context.mounted) return;
-                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Não foi possível salvar o horário agora.')));
+                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                                  content: Text('Não foi possível salvar o horário agora.')));
                             }
                           },
                           icon: Icon(Icons.schedule_rounded, color: cs.primary),
@@ -292,7 +326,6 @@ class _AccountTab extends ConsumerWidget {
                     ],
                   ),
                 ),
-
                 const SizedBox(height: 14),
                 OutlinedButton.icon(
                   onPressed: () => context.push(AppRoutePaths.paywall),
@@ -319,16 +352,17 @@ class _AccountTab extends ConsumerWidget {
                   icon: Icon(Icons.logout_rounded, color: cs.onPrimary),
                   label: Text('Sair da conta', style: TextStyle(color: cs.onPrimary)),
                 ),
-
                 const SizedBox(height: 12),
                 Text('LGPD', style: text.titleSmall?.copyWith(color: cs.onSurface)),
                 const SizedBox(height: 8),
-                Text('Em Fase 12 vamos adicionar consentimento, termos e preferências com i18n.', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                Text('Em Fase 12 vamos adicionar consentimento, termos e preferências com i18n.',
+                    style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
               ],
             );
           },
           loading: () => const _LoadingBox(height: 210),
-          error: (e, _) => _ErrorCard(message: 'Não foi possível carregar sua conta.', details: e.toString()),
+          error: (e, _) =>
+              _ErrorCard(message: 'Não foi possível carregar sua conta.', details: e.toString()),
         ),
       ],
     );
@@ -393,7 +427,9 @@ class _ProfileHero extends StatelessWidget {
               border: Border.all(color: cs.onPrimary.withValues(alpha: 0.20)),
             ),
             child: Center(
-              child: Text(_initials(name), style: text.titleMedium?.copyWith(color: cs.onPrimary, fontWeight: FontWeight.w800)),
+              child: Text(_initials(name),
+                  style:
+                      text.titleMedium?.copyWith(color: cs.onPrimary, fontWeight: FontWeight.w800)),
             ),
           ),
           const SizedBox(width: 14),
@@ -403,7 +439,11 @@ class _ProfileHero extends StatelessWidget {
               children: [
                 Text(name, style: text.titleLarge?.copyWith(color: cs.onPrimary, height: 1.1)),
                 const SizedBox(height: 6),
-                Text(primaryGoal == null || primaryGoal!.isEmpty ? 'Seu método. Seu ritmo. Seus dados.' : 'Foco atual: ${primaryGoal!}', style: text.bodySmall?.copyWith(color: cs.onPrimary.withValues(alpha: 0.92))),
+                Text(
+                    primaryGoal == null || primaryGoal!.isEmpty
+                        ? 'Seu método. Seu ritmo. Seus dados.'
+                        : 'Foco atual: ${primaryGoal!}',
+                    style: text.bodySmall?.copyWith(color: cs.onPrimary.withValues(alpha: 0.92))),
               ],
             ),
           ),
@@ -413,7 +453,8 @@ class _ProfileHero extends StatelessWidget {
   }
 
   String _initials(String name) {
-    final parts = name.trim().split(RegExp(r'\s+')).where((e) => e.isNotEmpty).toList(growable: false);
+    final parts =
+        name.trim().split(RegExp(r'\s+')).where((e) => e.isNotEmpty).toList(growable: false);
     if (parts.isEmpty) return 'U';
     final a = parts.first.characters.first.toUpperCase();
     final b = parts.length > 1 ? parts.last.characters.first.toUpperCase() : '';
@@ -448,7 +489,8 @@ class _InsightCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     final bestCategory = (insights.bestCategory as String?) ?? 'sua prática';
-    final recommendation = (insights.recommendationText as String?) ?? 'Continue registrando seu humor para receber recomendações mais precisas.';
+    final recommendation = (insights.recommendationText as String?) ??
+        'Continue registrando seu humor para receber recomendações mais precisas.';
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
@@ -464,13 +506,18 @@ class _InsightCard extends StatelessWidget {
             children: [
               Icon(Icons.insights_rounded, color: cs.onPrimaryContainer),
               const SizedBox(width: 8),
-              Expanded(child: Text('Insight da semana', style: text.titleSmall?.copyWith(color: cs.onPrimaryContainer))),
+              Expanded(
+                  child: Text('Insight da semana',
+                      style: text.titleSmall?.copyWith(color: cs.onPrimaryContainer))),
             ],
           ),
           const SizedBox(height: 8),
-          Text(recommendation, style: text.bodyMedium?.copyWith(color: cs.onPrimaryContainer, height: 1.45)),
+          Text(recommendation,
+              style: text.bodyMedium?.copyWith(color: cs.onPrimaryContainer, height: 1.45)),
           const SizedBox(height: 8),
-          Text('Categoria em destaque: $bestCategory', style: text.labelSmall?.copyWith(color: cs.onPrimaryContainer.withValues(alpha: 0.9))),
+          Text('Categoria em destaque: $bestCategory',
+              style:
+                  text.labelSmall?.copyWith(color: cs.onPrimaryContainer.withValues(alpha: 0.9))),
         ],
       ),
     );
@@ -491,7 +538,11 @@ class _AccountRow extends StatelessWidget {
       children: [
         Text(label, style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
         const SizedBox(width: 10),
-        Expanded(child: Text(value, style: text.bodyMedium?.copyWith(color: cs.onSurface), textAlign: TextAlign.right, overflow: TextOverflow.ellipsis)),
+        Expanded(
+            child: Text(value,
+                style: text.bodyMedium?.copyWith(color: cs.onSurface),
+                textAlign: TextAlign.right,
+                overflow: TextOverflow.ellipsis)),
       ],
     );
   }
@@ -556,7 +607,8 @@ class _ErrorInline extends StatelessWidget {
         Text(message, style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
         if (kDebugMode) ...[
           const SizedBox(height: 6),
-          Text(details, style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant.withValues(alpha: 0.8))),
+          Text(details,
+              style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant.withValues(alpha: 0.8))),
         ],
       ],
     );

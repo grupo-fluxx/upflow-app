@@ -10,7 +10,8 @@ import 'package:upflow_1/supabase/supabase_config.dart';
 
 final revenueCatServiceProvider = Provider<RevenueCatService>((ref) => RevenueCatService());
 
-final paywallControllerProvider = NotifierProvider<PaywallController, PaywallState>(PaywallController.new);
+final paywallControllerProvider =
+    NotifierProvider<PaywallController, PaywallState>(PaywallController.new);
 
 class PaywallController extends Notifier<PaywallState> {
   @override
@@ -28,7 +29,8 @@ class PaywallController extends Notifier<PaywallState> {
     try {
       // First: server source of truth (fast).
       final profile = await ref.read(myProfileProvider.future);
-      final serverPremium = (profile.subscriptionStatus ?? '') == 'premium' || (profile.subscriptionStatus ?? '') == 'trial';
+      final serverPremium = (profile.subscriptionStatus ?? '') == 'premium' ||
+          (profile.subscriptionStatus ?? '') == 'trial';
 
       // Then: try RevenueCat (client source of truth for native platforms).
       final rc = ref.read(revenueCatServiceProvider);
@@ -43,7 +45,8 @@ class PaywallController extends Notifier<PaywallState> {
 
         final offerings = await rc.getOfferings();
         final current = offerings?.current;
-        final pkg = current?.availablePackages.isNotEmpty == true ? current!.availablePackages.first : null;
+        final pkg =
+            current?.availablePackages.isNotEmpty == true ? current!.availablePackages.first : null;
         if (pkg != null) priceLabel = pkg.storeProduct.priceString;
       }
 
@@ -64,7 +67,8 @@ class PaywallController extends Notifier<PaywallState> {
       await rc.ensureConfigured(appUserId: user.id);
       final offerings = await rc.getOfferings();
       final current = offerings?.current;
-      final pkg = current?.availablePackages.isNotEmpty == true ? current!.availablePackages.first : null;
+      final pkg =
+          current?.availablePackages.isNotEmpty == true ? current!.availablePackages.first : null;
       if (pkg == null) throw StateError('Nenhum pacote disponível no RevenueCat.');
 
       final info = await rc.purchase(package: pkg);

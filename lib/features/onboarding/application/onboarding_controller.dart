@@ -78,15 +78,18 @@ class OnboardingController extends Notifier<OnboardingState> {
     state = state.copyWith(lifeContexts: next.toList(growable: false));
   }
 
-  void setMeditationExperience(MeditationExperience experience) => state = state.copyWith(meditationExperience: experience);
+  void setMeditationExperience(MeditationExperience experience) =>
+      state = state.copyWith(meditationExperience: experience);
 
   void setPreferredTime(PreferredTime time) => state = state.copyWith(preferredTime: time);
 
-  void setSessionDurationMinutes(int minutes) => state = state.copyWith(sessionDurationMinutes: minutes);
+  void setSessionDurationMinutes(int minutes) =>
+      state = state.copyWith(sessionDurationMinutes: minutes);
 
   void setHasAcceptedTerms(bool accepted) => state = state.copyWith(hasAcceptedTerms: accepted);
 
   void reset() => state = const OnboardingState();
 }
 
-final onboardingControllerProvider = NotifierProvider<OnboardingController, OnboardingState>(OnboardingController.new);
+final onboardingControllerProvider =
+    NotifierProvider<OnboardingController, OnboardingState>(OnboardingController.new);

@@ -2,7 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:upflow_1/features/home/data/home_repository.dart';
 import 'package:upflow_1/supabase/supabase_config.dart';
 
-final homeRepositoryProvider = Provider<HomeRepository>((ref) => HomeRepository(client: ref.watch(supabaseClientProvider)));
+final homeRepositoryProvider =
+    Provider<HomeRepository>((ref) => HomeRepository(client: ref.watch(supabaseClientProvider)));
 
 final profileSummaryProvider = FutureProvider<ProfileSummary>((ref) async {
   final user = SupabaseConfig.auth.currentUser;

@@ -99,10 +99,10 @@ class AppRouter {
         name: AppRouteNames.onboardingPlan,
         pageBuilder: (context, state) => const FadeSlidePage(child: OnboardingPlanPage()),
       ),
-
       ShellRoute(
         navigatorKey: _shellKey,
-        builder: (context, state, child) => AppShellPage(child: child, location: state.matchedLocation),
+        builder: (context, state, child) =>
+            AppShellPage(child: child, location: state.matchedLocation),
         routes: [
           GoRoute(
             path: AppRoutePaths.tabsHome,
@@ -131,7 +131,6 @@ class AppRouter {
           ),
         ],
       ),
-
       GoRoute(
         parentNavigatorKey: _rootKey,
         path: AppRoutePaths.session,
@@ -145,7 +144,8 @@ class AppRouter {
             programId = extra['programId']?.toString();
             source = extra['source']?.toString();
           }
-          return FadeSlidePage(child: SessionPage(sessionId: id, programId: programId, source: source));
+          return FadeSlidePage(
+              child: SessionPage(sessionId: id, programId: programId, source: source));
         },
       ),
       GoRoute(
@@ -175,8 +175,10 @@ class FadeSlidePage<T> extends CustomTransitionPage<T> {
           transitionsBuilder: _transitionsBuilder,
         );
 
-  static Widget _transitionsBuilder(BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child) {
-    final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
+  static Widget _transitionsBuilder(BuildContext context, Animation<double> animation,
+      Animation<double> secondaryAnimation, Widget child) {
+    final curved = CurvedAnimation(
+        parent: animation, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
     final slide = Tween<Offset>(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved);
     final fade = Tween<double>(begin: 0, end: 1).animate(curved);
     return FadeTransition(opacity: fade, child: SlideTransition(position: slide, child: child));

@@ -51,7 +51,8 @@ class ProgramRecord {
     final id = (json['id'] ?? '').toString();
     final title = (json['title'] ?? '').toString();
     final accessType = (json['access_type'] ?? 'subscription').toString();
-    if (id.isEmpty || title.isEmpty) throw StateError('Invalid programs row: id/title are required.');
+    if (id.isEmpty || title.isEmpty)
+      throw StateError('Invalid programs row: id/title are required.');
 
     return ProgramRecord(
       id: id,
@@ -86,7 +87,11 @@ class ProgramRecord {
 }
 
 class ProgramScheduleEntry {
-  const ProgramScheduleEntry({required this.dayNumber, required this.sortOrder, required this.isBonus, required this.session});
+  const ProgramScheduleEntry(
+      {required this.dayNumber,
+      required this.sortOrder,
+      required this.isBonus,
+      required this.session});
 
   final int dayNumber;
   final int sortOrder;
@@ -99,12 +104,17 @@ class ProgramScheduleEntry {
     final isBonus = (json['is_bonus'] as bool?) ?? false;
     final sessionJson = (json['sessions'] as Map?)?.cast<String, dynamic>();
     if (day <= 0 || sessionJson == null) throw StateError('Invalid program_sessions join row.');
-    return ProgramScheduleEntry(dayNumber: day, sortOrder: sortOrder, isBonus: isBonus, session: SessionRecord.fromJson(sessionJson));
+    return ProgramScheduleEntry(
+        dayNumber: day,
+        sortOrder: sortOrder,
+        isBonus: isBonus,
+        session: SessionRecord.fromJson(sessionJson));
   }
 }
 
 class UserProgramStatus {
-  const UserProgramStatus({required this.status, required this.currentDay, this.startedAt, this.completedAt});
+  const UserProgramStatus(
+      {required this.status, required this.currentDay, this.startedAt, this.completedAt});
 
   final String status; // active/completed/abandoned
   final int currentDay;
@@ -126,11 +136,17 @@ class ProgramRepository {
 
   final SupabaseClient _client;
 
-  static const _programSelect = 'id,title,subtitle,description,thumbnail_url,cover_url,author_name,author_bio,author_avatar_url,category,duration_days,total_sessions,difficulty,access_type,price,hotmart_product_id,is_featured,sort_order,science_note,method_pillar';
+  static const _programSelect =
+      'id,title,subtitle,description,thumbnail_url,cover_url,author_name,author_bio,author_avatar_url,category,duration_days,total_sessions,difficulty,access_type,price,hotmart_product_id,is_featured,sort_order,science_note,method_pillar';
 
   Future<List<ProgramRecord>> fetchFeatured({int limit = 10}) async {
     try {
-      final rows = await _client.from('programs').select(_programSelect).eq('is_featured', true).order('sort_order', ascending: true).limit(limit);
+      final rows = await _client
+          .from('programs')
+          .select(_programSelect)
+          .eq('is_featured', true)
+          .order('sort_order', ascending: true)
+          .limit(limit);
       final list = (rows as List).cast<Map<String, dynamic>>();
       return list.map(ProgramRecord.fromJson).toList(growable: false);
     } catch (e) {
@@ -143,7 +159,10 @@ class ProgramRepository {
     try {
       dynamic query = _client.from('programs').select(_programSelect);
       if (category != null && category.trim().isNotEmpty) query = query.eq('category', category);
-      query = query.order('sort_order', ascending: true).order('created_at', ascending: false).range(offset, offset + limit - 1);
+      query = query
+          .order('sort_order', ascending: true)
+          .order('created_at', ascending: false)
+          .range(offset, offset + limit - 1);
       final rows = await query;
       final list = (rows as List).cast<Map<String, dynamic>>();
       return list.map(ProgramRecord.fromJson).toList(growable: false);
@@ -168,7 +187,8 @@ class ProgramRepository {
     try {
       final rows = await _client
           .from('program_sessions')
-          .select('day_number,sort_order,is_bonus,sessions(id,title,description,narrator,audio_url,thumbnail_url,duration_seconds,type,category)')
+          .select(
+              'day_number,sort_order,is_bonus,sessions(id,title,description,narrator,audio_url,thumbnail_url,duration_seconds,type,category)')
           .eq('program_id', programId)
           .order('day_number', ascending: true)
           .order('sort_order', ascending: true);
@@ -181,7 +201,8 @@ class ProgramRepository {
     }
   }
 
-  Future<UserProgramStatus?> fetchUserProgramStatus({required String userId, required String programId}) async {
+  Future<UserProgramStatus?> fetchUserProgramStatus(
+      {required String userId, required String programId}) async {
     try {
       final row = await _client
           .from('user_programs')
@@ -199,14 +220,16 @@ class ProgramRepository {
     }
   }
 
-  Future<UserProgramStatus> startOrResumeProgram({required String userId, required String programId}) async {
+  Future<UserProgramStatus> startOrResumeProgram(
+      {required String userId, required String programId}) async {
     try {
       final existing = await fetchUserProgramStatus(userId: userId, programId: programId);
       if (existing != null) return existing;
 
       final inserted = await _client
           .from('user_programs')
-          .insert({'user_id': userId, 'program_id': programId, 'status': 'active', 'current_day': 1})
+          .insert(
+              {'user_id': userId, 'program_id': programId, 'status': 'active', 'current_day': 1})
           .select('status,current_day,started_at,completed_at')
           .single();
       return UserProgramStatus.fromJson((inserted as Map).cast<String, dynamic>());

@@ -22,13 +22,25 @@ class OnboardingTimePage extends ConsumerWidget {
       subtitle: 'Você pode mudar isso depois.',
       body: Column(
         children: [
-          _TimeCard(title: 'Manhã', icon: Icons.wb_sunny_rounded, onTap: () => select(PreferredTime.morning)),
+          _TimeCard(
+              title: 'Manhã',
+              icon: Icons.wb_sunny_rounded,
+              onTap: () => select(PreferredTime.morning)),
           const SizedBox(height: 12),
-          _TimeCard(title: 'Tarde', icon: Icons.wb_twilight_rounded, onTap: () => select(PreferredTime.afternoon)),
+          _TimeCard(
+              title: 'Tarde',
+              icon: Icons.wb_twilight_rounded,
+              onTap: () => select(PreferredTime.afternoon)),
           const SizedBox(height: 12),
-          _TimeCard(title: 'Noite', icon: Icons.nightlight_round, onTap: () => select(PreferredTime.night)),
+          _TimeCard(
+              title: 'Noite',
+              icon: Icons.nightlight_round,
+              onTap: () => select(PreferredTime.night)),
           const SizedBox(height: 12),
-          _TimeCard(title: 'Antes de dormir', icon: Icons.bedtime_rounded, onTap: () => select(PreferredTime.beforeSleep)),
+          _TimeCard(
+              title: 'Antes de dormir',
+              icon: Icons.bedtime_rounded,
+              onTap: () => select(PreferredTime.beforeSleep)),
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
@@ -72,7 +84,8 @@ class _TimeCard extends StatelessWidget {
             Container(
               width: 46,
               height: 46,
-              decoration: BoxDecoration(color: cs.tertiaryContainer, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: cs.tertiaryContainer, borderRadius: BorderRadius.circular(16)),
               child: Icon(icon, color: cs.onTertiaryContainer),
             ),
             const SizedBox(width: 14),

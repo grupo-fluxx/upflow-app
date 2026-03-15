@@ -9,7 +9,8 @@ import 'package:upflow_1/features/session/data/session_providers.dart';
 import 'package:upflow_1/features/session/data/session_repository.dart';
 import 'package:upflow_1/theme.dart';
 
-final _mindSearchQueryProvider = NotifierProvider<_MindSearchQueryNotifier, String>(_MindSearchQueryNotifier.new);
+final _mindSearchQueryProvider =
+    NotifierProvider<_MindSearchQueryNotifier, String>(_MindSearchQueryNotifier.new);
 
 class _MindSearchQueryNotifier extends Notifier<String> {
   @override
@@ -25,15 +26,21 @@ class _MindSearchQueryNotifier extends Notifier<String> {
 final _mindSearchIndexProvider = FutureProvider<List<SessionRecord>>((ref) async {
   // Mantemos o index em um tamanho controlado para não estourar payload.
   // (Se o catálogo crescer muito, a Fase 6.5 pode evoluir para search server-side.)
-  return ref.watch(sessionRepositoryProvider).fetchList(type: 'meditation', orderBy: 'play_count', descending: true, limit: 200);
+  return ref
+      .watch(sessionRepositoryProvider)
+      .fetchList(type: 'meditation', orderBy: 'play_count', descending: true, limit: 200);
 });
 
 final _mindPopularProvider = FutureProvider<List<SessionRecord>>((ref) async {
-  return ref.watch(sessionRepositoryProvider).fetchList(type: 'meditation', orderBy: 'play_count', descending: true, limit: 20);
+  return ref
+      .watch(sessionRepositoryProvider)
+      .fetchList(type: 'meditation', orderBy: 'play_count', descending: true, limit: 20);
 });
 
-final _mindByCategoryProvider = FutureProvider.family<List<SessionRecord>, String>((ref, category) async {
-  return ref.watch(sessionRepositoryProvider).fetchList(type: 'meditation', category: category, orderBy: 'play_count', descending: true, limit: 20);
+final _mindByCategoryProvider =
+    FutureProvider.family<List<SessionRecord>, String>((ref, category) async {
+  return ref.watch(sessionRepositoryProvider).fetchList(
+      type: 'meditation', category: category, orderBy: 'play_count', descending: true, limit: 20);
 });
 
 class MindPage extends ConsumerWidget {
@@ -57,7 +64,8 @@ class MindPage extends ConsumerWidget {
                 children: [
                   Text('Mente', style: text.titleLarge?.copyWith(color: cs.onSurface)),
                   const SizedBox(height: 4),
-                  Text('Respiração, presença e clareza — do seu jeito.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.3)),
+                  Text('Respiração, presença e clareza — do seu jeito.',
+                      style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.3)),
                   const SizedBox(height: 14),
                   const _MindHeroCard(),
                   const SizedBox(height: 14),
@@ -66,7 +74,6 @@ class MindPage extends ConsumerWidget {
               ),
             ),
           ),
-
           if (query.trim().isNotEmpty) ...[
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 10),
@@ -75,23 +82,29 @@ class MindPage extends ConsumerWidget {
             const _MindSearchResults(),
             const SliverPadding(
               padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
-              sliver: SliverToBoxAdapter(child: _SectionTitle(title: 'Por situação', subtitle: 'Sugestões rápidas para o que você está sentindo')),
+              sliver: SliverToBoxAdapter(
+                  child: _SectionTitle(
+                      title: 'Por situação',
+                      subtitle: 'Sugestões rápidas para o que você está sentindo')),
             ),
           ] else ...[
             const SliverPadding(
               padding: EdgeInsets.fromLTRB(20, 18, 20, 10),
-              sliver: SliverToBoxAdapter(child: _SectionTitle(title: 'Por situação', subtitle: 'Escolha uma intenção e encontre a sessão certa')),
+              sliver: SliverToBoxAdapter(
+                  child: _SectionTitle(
+                      title: 'Por situação',
+                      subtitle: 'Escolha uma intenção e encontre a sessão certa')),
             ),
           ],
-
           const _MindCategoryGrid(),
-
           const SliverPadding(
             padding: EdgeInsets.fromLTRB(20, 18, 20, 10),
-            sliver: SliverToBoxAdapter(child: _SectionTitle(title: 'Populares', subtitle: 'O que mais está funcionando para outras pessoas')),
+            sliver: SliverToBoxAdapter(
+                child: _SectionTitle(
+                    title: 'Populares',
+                    subtitle: 'O que mais está funcionando para outras pessoas')),
           ),
           const _MindPopularList(),
-
           const SliverToBoxAdapter(child: SizedBox(height: 80)),
         ],
       ),
@@ -109,13 +122,17 @@ class _MindHeroCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(gradient: AppBrandColors.mindGradient(cs), borderRadius: BorderRadius.circular(AppRadius.xl)),
+      decoration: BoxDecoration(
+          gradient: AppBrandColors.mindGradient(cs),
+          borderRadius: BorderRadius.circular(AppRadius.xl)),
       child: Row(
         children: [
           Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(18)),
             child: const Icon(Icons.self_improvement_rounded, color: Colors.white, size: 22),
           ),
           const SizedBox(width: 12),
@@ -123,9 +140,12 @@ class _MindHeroCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('1 minuto já muda o dia', style: text.titleSmall?.copyWith(color: Colors.white)),
+                Text('1 minuto já muda o dia',
+                    style: text.titleSmall?.copyWith(color: Colors.white)),
                 const SizedBox(height: 2),
-                Text('Encontre uma prática curta para ansiedade, foco ou presença.', style: text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.88), height: 1.35)),
+                Text('Encontre uma prática curta para ansiedade, foco ou presença.',
+                    style: text.bodySmall
+                        ?.copyWith(color: Colors.white.withValues(alpha: 0.88), height: 1.35)),
               ],
             ),
           ),
@@ -206,13 +226,17 @@ class _SearchMeta extends StatelessWidget {
       children: [
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(999), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+          decoration: BoxDecoration(
+              color: cs.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(999),
+              border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Icons.tune_rounded, color: cs.onSurfaceVariant, size: 16),
               const SizedBox(width: 8),
-              Text('Resultados para “$query”', style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
+              Text('Resultados para “$query”',
+                  style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
             ],
           ),
         ),
@@ -233,28 +257,41 @@ class _MindSearchResults extends ConsumerWidget {
     final indexAsync = ref.watch(_mindSearchIndexProvider);
 
     return indexAsync.when(
-      loading: () => const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.symmetric(vertical: 18), child: Center(child: CircularProgressIndicator()))),
+      loading: () => const SliverToBoxAdapter(
+          child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 18),
+              child: Center(child: CircularProgressIndicator()))),
       error: (e, _) => SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+            decoration: BoxDecoration(
+                color: cs.surface,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
             child: Row(
               children: [
                 Icon(Icons.warning_amber_rounded, color: cs.onSurfaceVariant),
                 const SizedBox(width: 8),
-                Expanded(child: Text('Não foi possível buscar agora.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
+                Expanded(
+                    child: Text('Não foi possível buscar agora.',
+                        style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
               ],
             ),
           ),
         ),
       ),
       data: (index) {
-        final results = index.where((s) {
-          final hay = '${s.title} ${s.description ?? ''} ${s.narrator ?? ''} ${s.category ?? ''}'.toLowerCase();
-          return hay.contains(query);
-        }).take(24).toList(growable: false);
+        final results = index
+            .where((s) {
+              final hay =
+                  '${s.title} ${s.description ?? ''} ${s.narrator ?? ''} ${s.category ?? ''}'
+                      .toLowerCase();
+              return hay.contains(query);
+            })
+            .take(24)
+            .toList(growable: false);
 
         if (results.isEmpty) {
           return SliverToBoxAdapter(
@@ -262,12 +299,17 @@ class _MindSearchResults extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
               child: Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+                decoration: BoxDecoration(
+                    color: cs.surface,
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
                 child: Row(
                   children: [
                     Icon(Icons.search_off_rounded, color: cs.onSurfaceVariant),
                     const SizedBox(width: 8),
-                    Expanded(child: Text('Nada encontrado — tente outro termo.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
+                    Expanded(
+                        child: Text('Nada encontrado — tente outro termo.',
+                            style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
                   ],
                 ),
               ),
@@ -292,12 +334,33 @@ class _MindCategoryGrid extends StatelessWidget {
   const _MindCategoryGrid();
 
   static const List<_MindCategory> _categories = [
-    _MindCategory(key: 'ansiedade', title: 'Ansiedade', subtitle: 'Acalmar e regular', icon: Icons.spa_rounded),
-    _MindCategory(key: 'respiracao', title: 'Respiração', subtitle: 'Ritmo e clareza', icon: Icons.air_rounded),
-    _MindCategory(key: 'foco', title: 'Foco', subtitle: 'Entrar no fluxo', icon: Icons.center_focus_strong_rounded),
-    _MindCategory(key: 'estresse', title: 'Estresse', subtitle: 'Soltar tensão', icon: Icons.bolt_rounded),
-    _MindCategory(key: 'sono', title: 'Pré-sono', subtitle: 'Desligar a mente', icon: Icons.nights_stay_rounded),
-    _MindCategory(key: 'autocompaixao', title: 'Autocompaixão', subtitle: 'Ser gentil', icon: Icons.favorite_rounded),
+    _MindCategory(
+        key: 'ansiedade',
+        title: 'Ansiedade',
+        subtitle: 'Acalmar e regular',
+        icon: Icons.spa_rounded),
+    _MindCategory(
+        key: 'respiracao',
+        title: 'Respiração',
+        subtitle: 'Ritmo e clareza',
+        icon: Icons.air_rounded),
+    _MindCategory(
+        key: 'foco',
+        title: 'Foco',
+        subtitle: 'Entrar no fluxo',
+        icon: Icons.center_focus_strong_rounded),
+    _MindCategory(
+        key: 'estresse', title: 'Estresse', subtitle: 'Soltar tensão', icon: Icons.bolt_rounded),
+    _MindCategory(
+        key: 'sono',
+        title: 'Pré-sono',
+        subtitle: 'Desligar a mente',
+        icon: Icons.nights_stay_rounded),
+    _MindCategory(
+        key: 'autocompaixao',
+        title: 'Autocompaixão',
+        subtitle: 'Ser gentil',
+        icon: Icons.favorite_rounded),
   ];
 
   @override
@@ -305,7 +368,8 @@ class _MindCategoryGrid extends StatelessWidget {
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
       sliver: SliverGrid.builder(
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.22),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2, mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.22),
         itemCount: _categories.length,
         itemBuilder: (context, i) => _MindCategoryCard(category: _categories[i]),
       ),
@@ -336,7 +400,10 @@ class _MindCategoryCard extends ConsumerWidget {
       },
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.8))),
+        decoration: BoxDecoration(
+            color: cs.surface,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.8))),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -345,21 +412,30 @@ class _MindCategoryCard extends ConsumerWidget {
                 Container(
                   width: 38,
                   height: 38,
-                  decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(16)),
+                  decoration: BoxDecoration(
+                      color: cs.primaryContainer, borderRadius: BorderRadius.circular(16)),
                   child: Icon(category.icon, color: cs.primary, size: 18),
                 ),
                 const Spacer(),
                 itemsAsync.when(
                   data: (items) => _CountPill(count: items.length),
-                  loading: () => Container(width: 38, height: 20, decoration: BoxDecoration(color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(999), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.6)))),
-                  error: (_, __) => Icon(Icons.warning_amber_rounded, color: cs.onSurfaceVariant, size: 18),
+                  loading: () => Container(
+                      width: 38,
+                      height: 20,
+                      decoration: BoxDecoration(
+                          color: cs.surfaceContainerHighest,
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.6)))),
+                  error: (_, __) =>
+                      Icon(Icons.warning_amber_rounded, color: cs.onSurfaceVariant, size: 18),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             Text(category.title, style: text.titleSmall?.copyWith(color: cs.onSurface)),
             const SizedBox(height: 4),
-            Text(category.subtitle, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.25)),
+            Text(category.subtitle,
+                style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.25)),
             const Spacer(),
             Row(
               children: [
@@ -387,7 +463,10 @@ class _CountPill extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      decoration: BoxDecoration(color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(999), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.6))),
+      decoration: BoxDecoration(
+          color: cs.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(999),
+          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.6))),
       child: Text('$count', style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
     );
   }
@@ -404,18 +483,26 @@ class _MindPopularList extends ConsumerWidget {
     final async = ref.watch(_mindPopularProvider);
 
     return async.when(
-      loading: () => const SliverToBoxAdapter(child: Padding(padding: EdgeInsets.symmetric(vertical: 18), child: Center(child: CircularProgressIndicator()))),
+      loading: () => const SliverToBoxAdapter(
+          child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 18),
+              child: Center(child: CircularProgressIndicator()))),
       error: (e, _) => SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+            decoration: BoxDecoration(
+                color: cs.surface,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
             child: Row(
               children: [
                 Icon(Icons.warning_amber_rounded, color: cs.onSurfaceVariant),
                 const SizedBox(width: 8),
-                Expanded(child: Text('Não foi possível carregar agora.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
+                Expanded(
+                    child: Text('Não foi possível carregar agora.',
+                        style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
               ],
             ),
           ),
@@ -428,12 +515,17 @@ class _MindPopularList extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+                decoration: BoxDecoration(
+                    color: cs.surface,
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
                 child: Row(
                   children: [
                     Icon(Icons.inbox_rounded, color: cs.onSurfaceVariant),
                     const SizedBox(width: 8),
-                    Expanded(child: Text('Sem conteúdo ainda.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
+                    Expanded(
+                        child: Text('Sem conteúdo ainda.',
+                            style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant))),
                   ],
                 ),
               ),
@@ -448,7 +540,8 @@ class _MindPopularList extends ConsumerWidget {
           sliver: SliverList.separated(
             itemCount: top.length,
             separatorBuilder: (_, __) => const SizedBox(height: 10),
-            itemBuilder: (context, i) => _MindSessionListTile(session: top[i], leadingIcon: Icons.trending_up_rounded),
+            itemBuilder: (context, i) =>
+                _MindSessionListTile(session: top[i], leadingIcon: Icons.trending_up_rounded),
           ),
         );
       },
@@ -477,21 +570,29 @@ class _MindSessionListTile extends StatelessWidget {
       onTap: () => context.push(AppRoutePaths.session.replaceFirst(':id', session.id)),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.8))),
+        decoration: BoxDecoration(
+            color: cs.surface,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.8))),
         child: Row(
           children: [
             Container(
               width: 44,
               height: 44,
-              decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(18)),
-              child: Icon(leadingIcon ?? Icons.self_improvement_rounded, color: cs.primary, size: 20),
+              decoration: BoxDecoration(
+                  color: cs.primaryContainer, borderRadius: BorderRadius.circular(18)),
+              child:
+                  Icon(leadingIcon ?? Icons.self_improvement_rounded, color: cs.primary, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(session.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                  Text(session.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.titleSmall?.copyWith(color: cs.onSurface)),
                   const SizedBox(height: 3),
                   Text(
                     '${minutes}min • ${session.narrator?.isNotEmpty == true ? session.narrator! : 'Guia'}${category.isNotEmpty ? ' • $category' : ''}',
@@ -517,7 +618,8 @@ class _MindCategoryPickerSheet extends StatelessWidget {
   final String title;
   final List<SessionRecord> items;
 
-  static Future<void> show(BuildContext context, {required String title, required List<SessionRecord> items}) async {
+  static Future<void> show(BuildContext context,
+      {required String title, required List<SessionRecord> items}) async {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -544,7 +646,8 @@ class _MindCategoryPickerSheet extends StatelessWidget {
           children: [
             Row(
               children: [
-                Expanded(child: Text(title, style: text.titleMedium?.copyWith(color: cs.onSurface))),
+                Expanded(
+                    child: Text(title, style: text.titleMedium?.copyWith(color: cs.onSurface))),
                 IconButton(
                   onPressed: () => context.pop(),
                   icon: Icon(Icons.close_rounded, color: cs.onSurfaceVariant),
@@ -590,7 +693,8 @@ class _SectionTitle extends StatelessWidget {
 }
 
 class _MindCategory {
-  const _MindCategory({required this.key, required this.title, required this.subtitle, required this.icon});
+  const _MindCategory(
+      {required this.key, required this.title, required this.subtitle, required this.icon});
 
   final String key;
   final String title;

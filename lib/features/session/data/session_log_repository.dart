@@ -88,8 +88,7 @@ class SessionLogRepository {
     try {
       await _client
           .from('session_logs')
-          .update({'deleted_at': DateTime.now().toIso8601String()})
-          .eq('id', sessionLogId);
+          .update({'deleted_at': DateTime.now().toIso8601String()}).eq('id', sessionLogId);
     } catch (e) {
       debugPrint('SessionLogRepository.deleteSessionLog failed: $e');
       rethrow;

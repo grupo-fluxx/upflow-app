@@ -6,16 +6,12 @@ void main() {
   // 1. Two test users to be created in Supabase Auth (test1@example.com, test2@example.com)
   // 2. The Supabase URL and anon key to be configured
   // 3. Tests run in sequence with session switching
+  // 4. Actual test execution in Supabase test environment
 
   group('Session Logs RLS Policies', () {
-    late SupabaseClient client;
-    late String testUser1Id;
-    late String testUser2Id;
-
     setUpAll(() async {
       // Initialize Supabase client with anon key
       // In a real test, this would be injected from test config
-      // client = Supabase.instance.client;
     });
 
     test('Users cannot select other users\' logs', () async {

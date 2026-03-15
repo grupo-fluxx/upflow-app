@@ -33,14 +33,20 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(onPressed: () => context.pop(), icon: Icon(Icons.close_rounded, color: cs.onSurface)),
+        leading: IconButton(
+            onPressed: () => context.pop(), icon: Icon(Icons.close_rounded, color: cs.onSurface)),
         title: Text('Premium', style: text.titleMedium?.copyWith(color: cs.onSurface)),
         actions: [
           TextButton(
-            onPressed: state.isLoading ? null : () async {
-              await ref.read(paywallControllerProvider.notifier).restore();
-            },
-            child: Text('Restaurar', style: TextStyle(color: state.isLoading ? cs.onSurfaceVariant : cs.primary, fontWeight: FontWeight.w700)),
+            onPressed: state.isLoading
+                ? null
+                : () async {
+                    await ref.read(paywallControllerProvider.notifier).restore();
+                  },
+            child: Text('Restaurar',
+                style: TextStyle(
+                    color: state.isLoading ? cs.onSurfaceVariant : cs.primary,
+                    fontWeight: FontWeight.w700)),
           ),
           const SizedBox(width: 6),
         ],
@@ -51,13 +57,19 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
           children: [
             Container(
               padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(gradient: AppBrandColors.heroGradient(cs), borderRadius: BorderRadius.circular(AppRadius.xl)),
+              decoration: BoxDecoration(
+                  gradient: AppBrandColors.heroGradient(cs),
+                  borderRadius: BorderRadius.circular(AppRadius.xl)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Desbloqueie trilhas avançadas', style: text.titleLarge?.copyWith(color: cs.onPrimary)),
+                  Text('Desbloqueie trilhas avançadas',
+                      style: text.titleLarge?.copyWith(color: cs.onPrimary)),
                   const SizedBox(height: 8),
-                  Text('A assinatura Premium libera programas completos, recomendações mais certeiras e progresso sem limites.', style: text.bodyMedium?.copyWith(color: cs.onPrimary.withValues(alpha: 0.92), height: 1.45)),
+                  Text(
+                      'A assinatura Premium libera programas completos, recomendações mais certeiras e progresso sem limites.',
+                      style: text.bodyMedium
+                          ?.copyWith(color: cs.onPrimary.withValues(alpha: 0.92), height: 1.45)),
                   const SizedBox(height: 14),
                   Wrap(
                     spacing: 10,
@@ -72,35 +84,48 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
               ),
             ),
             const SizedBox(height: 14),
-
             if (state.error != null) ...[
               Container(
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
-                child: Text('Não foi possível carregar as ofertas agora. ${kDebugMode ? state.error : ''}', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
+                decoration: BoxDecoration(
+                    color: cs.surface,
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+                child: Text(
+                    'Não foi possível carregar as ofertas agora. ${kDebugMode ? state.error : ''}',
+                    style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
               ),
               const SizedBox(height: 10),
             ],
-
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.xl), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+              decoration: BoxDecoration(
+                  color: cs.surface,
+                  borderRadius: BorderRadius.circular(AppRadius.xl),
+                  border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Expanded(child: Text('Plano Premium', style: text.titleMedium?.copyWith(color: cs.onSurface))),
+                      Expanded(
+                          child: Text('Plano Premium',
+                              style: text.titleMedium?.copyWith(color: cs.onSurface))),
                       if (state.priceLabel != null)
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(999)),
-                          child: Text(state.priceLabel!, style: text.labelLarge?.copyWith(color: cs.onPrimaryContainer, fontWeight: FontWeight.w800)),
+                          decoration: BoxDecoration(
+                              color: cs.primaryContainer, borderRadius: BorderRadius.circular(999)),
+                          child: Text(state.priceLabel!,
+                              style: text.labelLarge?.copyWith(
+                                  color: cs.onPrimaryContainer, fontWeight: FontWeight.w800)),
                         ),
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Text('• Acesso a todos os programas de assinatura\n• Sessões novas ao longo do tempo\n• Suporte a compras/restauração', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
+                  Text(
+                      '• Acesso a todos os programas de assinatura\n• Sessões novas ao longo do tempo\n• Suporte a compras/restauração',
+                      style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.5)),
                   const SizedBox(height: 14),
                   if (state.isPremium)
                     FilledButton.icon(
@@ -123,7 +148,8 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                               if (after.isPremium) context.pop(true);
                             },
                       icon: Icon(Icons.auto_awesome_rounded, color: cs.onPrimary),
-                      label: Text(state.isLoading ? 'Carregando...' : 'Assinar agora', style: TextStyle(color: cs.onPrimary)),
+                      label: Text(state.isLoading ? 'Carregando...' : 'Assinar agora',
+                          style: TextStyle(color: cs.onPrimary)),
                     ),
                   const SizedBox(height: 10),
                   OutlinedButton.icon(
@@ -142,7 +168,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                 ],
               ),
             ),
-
             const SizedBox(height: 14),
             Text(
               'Ao assinar, você concorda com os termos da loja. Na Fase 12 vamos adicionar termos e consentimento completos (LGPD).',
@@ -187,7 +212,8 @@ class _BenefitPill extends StatelessWidget {
         children: [
           Icon(icon, size: 18, color: cs.onPrimary),
           const SizedBox(width: 8),
-          Text(label, style: text.labelLarge?.copyWith(color: cs.onPrimary, fontWeight: FontWeight.w700)),
+          Text(label,
+              style: text.labelLarge?.copyWith(color: cs.onPrimary, fontWeight: FontWeight.w700)),
         ],
       ),
     );

@@ -13,7 +13,8 @@ abstract class AppStrings {
 
   static AppStrings of(BuildContext context) {
     final value = Localizations.of<AppStrings>(context, AppStrings);
-    assert(value != null, 'AppStrings not found. Did you add AppStrings.delegate to localizationsDelegates?');
+    assert(value != null,
+        'AppStrings not found. Did you add AppStrings.delegate to localizationsDelegates?');
     return value!;
   }
 
@@ -72,10 +73,12 @@ class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {
   const _AppStringsDelegate();
 
   @override
-  bool isSupported(Locale locale) => AppStrings.supportedLocales.any((l) => l.languageCode == locale.languageCode);
+  bool isSupported(Locale locale) =>
+      AppStrings.supportedLocales.any((l) => l.languageCode == locale.languageCode);
 
   @override
-  Future<AppStrings> load(Locale locale) => SynchronousFuture<AppStrings>(AppStrings.lookup(locale));
+  Future<AppStrings> load(Locale locale) =>
+      SynchronousFuture<AppStrings>(AppStrings.lookup(locale));
 
   @override
   bool shouldReload(_AppStringsDelegate old) => false;
@@ -146,10 +149,13 @@ class _AppStringsPt extends AppStrings {
   @override
   String get signupFailed => 'Falha ao criar conta. Tente novamente.';
   @override
-  String get authRateLimitExceeded => 'Muitas tentativas em pouco tempo. Aguarde um pouco e tente novamente.';
+  String get authRateLimitExceeded =>
+      'Muitas tentativas em pouco tempo. Aguarde um pouco e tente novamente.';
   @override
-  String get userAlreadyRegistered => 'Esse email já está cadastrado. Troque para “Entrar e continuar”.';
-  String get signupProfilesRlsHint => 'Sua conta foi criada, mas o app não conseguiu salvar seu perfil (RLS do Supabase em "profiles"). Verifique se existe uma policy de INSERT/UPDATE permitindo auth.uid() = id, ou habilite a criação automática do profile via trigger.';
+  String get userAlreadyRegistered =>
+      'Esse email já está cadastrado. Troque para “Entrar e continuar”.';
+  String get signupProfilesRlsHint =>
+      'Sua conta foi criada, mas o app não conseguiu salvar seu perfil (RLS do Supabase em "profiles"). Verifique se existe uma policy de INSERT/UPDATE permitindo auth.uid() = id, ou habilite a criação automática do profile via trigger.';
   @override
   String get googleSigninFailed => 'Falha ao entrar com Google.';
   @override
@@ -180,7 +186,8 @@ class _AppStringsEn extends AppStrings {
   @override
   String get welcomeHeadline => 'Your calmer day starts here';
   @override
-  String get welcomeSubhead => 'Meditation, sleep, and micro-practices — designed to fit real life.';
+  String get welcomeSubhead =>
+      'Meditation, sleep, and micro-practices — designed to fit real life.';
 
   @override
   String get signupHeadline => 'Almost there! Create your account';
@@ -221,9 +228,12 @@ class _AppStringsEn extends AppStrings {
   @override
   String get signupFailed => 'Could not create account. Please try again.';
   @override
-  String get authRateLimitExceeded => 'Too many attempts in a short time. Please wait a moment and try again.';
-  String get userAlreadyRegistered => 'This email is already registered. Switch to “Log in and continue”.';
-  String get signupProfilesRlsHint => 'Your account was created, but the app could not save your profile (Supabase RLS on "profiles"). Ensure an INSERT/UPDATE policy allows auth.uid() = id, or create the profile automatically via a database trigger.';
+  String get authRateLimitExceeded =>
+      'Too many attempts in a short time. Please wait a moment and try again.';
+  String get userAlreadyRegistered =>
+      'This email is already registered. Switch to “Log in and continue”.';
+  String get signupProfilesRlsHint =>
+      'Your account was created, but the app could not save your profile (Supabase RLS on "profiles"). Ensure an INSERT/UPDATE policy allows auth.uid() = id, or create the profile automatically via a database trigger.';
   @override
   String get googleSigninFailed => 'Google sign-in failed.';
   @override
@@ -295,10 +305,13 @@ class _AppStringsEs extends AppStrings {
   @override
   String get signupFailed => 'No se pudo crear la cuenta. Inténtalo de nuevo.';
   @override
-  String get authRateLimitExceeded => 'Demasiados intentos en poco tiempo. Espera un momento y vuelve a intentarlo.';
+  String get authRateLimitExceeded =>
+      'Demasiados intentos en poco tiempo. Espera un momento y vuelve a intentarlo.';
   @override
-  String get userAlreadyRegistered => 'Este email ya está registrado. Cambia a “Iniciar sesión y continuar”.';
-  String get signupProfilesRlsHint => 'Tu cuenta fue creada, pero la app no pudo guardar tu perfil (RLS de Supabase en "profiles"). Asegúrate de tener una policy de INSERT/UPDATE que permita auth.uid() = id, o crea el perfil automáticamente con un trigger.';
+  String get userAlreadyRegistered =>
+      'Este email ya está registrado. Cambia a “Iniciar sesión y continuar”.';
+  String get signupProfilesRlsHint =>
+      'Tu cuenta fue creada, pero la app no pudo guardar tu perfil (RLS de Supabase en "profiles"). Asegúrate de tener una policy de INSERT/UPDATE que permita auth.uid() = id, o crea el perfil automáticamente con un trigger.';
   @override
   String get googleSigninFailed => 'Falló el inicio de sesión con Google.';
   @override

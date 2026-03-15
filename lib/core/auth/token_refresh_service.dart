@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:upflow_1/core/auth/secure_token_storage.dart';
 import 'package:upflow_1/supabase/supabase_config.dart';
 
@@ -11,8 +10,7 @@ import 'package:upflow_1/supabase/supabase_config.dart';
 /// preventing mid-session logouts. Refresh tokens are stored securely and invalidated
 /// after use.
 class TokenRefreshService {
-  TokenRefreshService({SecureTokenStorage? storage})
-      : _storage = storage ?? SecureTokenStorage();
+  TokenRefreshService({SecureTokenStorage? storage}) : _storage = storage ?? SecureTokenStorage();
 
   final SecureTokenStorage _storage;
   Timer? _refreshTimer;
@@ -89,7 +87,8 @@ class TokenRefreshService {
       }
 
       // Perform the actual refresh
-      final newSession = await auth.refreshSession();
+      final authResponse = await auth.refreshSession();
+      final newSession = authResponse?.session;
 
       if (newSession != null) {
         // Store the new refresh token securely
@@ -99,7 +98,7 @@ class TokenRefreshService {
         );
         debugPrint('[TokenRefreshService] Token refreshed successfully');
       } else {
-        debugPrint('[TokenRefreshService] Failed to refresh token - null response');
+        debugPrint('[TokenRefreshService] Failed to refresh token - null session');
       }
     } catch (e) {
       debugPrint('[TokenRefreshService] Error refreshing token: $e');

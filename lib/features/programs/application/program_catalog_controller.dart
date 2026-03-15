@@ -18,16 +18,24 @@ class ProgramCatalogState {
   final bool hasMore;
   final int pageSize;
 
-  ProgramCatalogState copyWith({List<ProgramRecord>? items, String? category, bool? isLoadingMore, bool? hasMore, int? pageSize}) => ProgramCatalogState(
-    items: items ?? this.items,
-    category: category ?? this.category,
-    isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-    hasMore: hasMore ?? this.hasMore,
-    pageSize: pageSize ?? this.pageSize,
-  );
+  ProgramCatalogState copyWith(
+          {List<ProgramRecord>? items,
+          String? category,
+          bool? isLoadingMore,
+          bool? hasMore,
+          int? pageSize}) =>
+      ProgramCatalogState(
+        items: items ?? this.items,
+        category: category ?? this.category,
+        isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+        hasMore: hasMore ?? this.hasMore,
+        pageSize: pageSize ?? this.pageSize,
+      );
 }
 
-final programCatalogControllerProvider = AsyncNotifierProvider<ProgramCatalogController, ProgramCatalogState>(ProgramCatalogController.new);
+final programCatalogControllerProvider =
+    AsyncNotifierProvider<ProgramCatalogController, ProgramCatalogState>(
+        ProgramCatalogController.new);
 
 class ProgramCatalogController extends AsyncNotifier<ProgramCatalogState> {
   @override
@@ -55,7 +63,8 @@ class ProgramCatalogController extends AsyncNotifier<ProgramCatalogState> {
 
     try {
       final repo = ref.watch(programRepositoryProvider);
-      final next = await repo.fetchList(category: cur.category, offset: cur.items.length, limit: cur.pageSize);
+      final next = await repo.fetchList(
+          category: cur.category, offset: cur.items.length, limit: cur.pageSize);
       final merged = [...cur.items, ...next];
       final hasMore = next.length >= cur.pageSize;
       state = AsyncData(cur.copyWith(items: merged, isLoadingMore: false, hasMore: hasMore));

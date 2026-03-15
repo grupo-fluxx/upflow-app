@@ -8,11 +8,15 @@ import 'package:upflow_1/features/session/data/session_repository.dart';
 import 'package:upflow_1/theme.dart';
 
 final _quickMicroProvider = FutureProvider<List<SessionRecord>>((ref) async {
-  return ref.watch(sessionRepositoryProvider).fetchList(type: 'micro', orderBy: 'created_at', descending: true, limit: 20);
+  return ref
+      .watch(sessionRepositoryProvider)
+      .fetchList(type: 'micro', orderBy: 'created_at', descending: true, limit: 20);
 });
 
 final _popularMeditationProvider = FutureProvider<List<SessionRecord>>((ref) async {
-  return ref.watch(sessionRepositoryProvider).fetchList(type: 'meditation', orderBy: 'play_count', descending: true, limit: 20);
+  return ref
+      .watch(sessionRepositoryProvider)
+      .fetchList(type: 'meditation', orderBy: 'play_count', descending: true, limit: 20);
 });
 
 class HomePage extends ConsumerWidget {
@@ -37,7 +41,9 @@ class HomePage extends ConsumerWidget {
                   const SizedBox(height: 16),
                   const _PlanCard(),
                   const SizedBox(height: 18),
-                  const _SectionTitle(title: 'Sessões rápidas', subtitle: 'Micro-práticas de 30–90s para o seu dia'),
+                  const _SectionTitle(
+                      title: 'Sessões rápidas',
+                      subtitle: 'Micro-práticas de 30–90s para o seu dia'),
                 ],
               ),
             ),
@@ -49,7 +55,8 @@ class HomePage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: const [
-                  _SectionTitle(title: 'Populares hoje', subtitle: 'O que mais está ajudando outras pessoas'),
+                  _SectionTitle(
+                      title: 'Populares hoje', subtitle: 'O que mais está ajudando outras pessoas'),
                   SizedBox(height: 12),
                   _PopularList(),
                   SizedBox(height: 26),
@@ -72,7 +79,10 @@ class _HomeTopRow extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
 
     final profile = ref.watch(profileSummaryProvider);
-    final greeting = profile.maybeWhen(data: (p) => p.name?.trim().isNotEmpty == true ? 'Olá, ${p.name!.trim().split(' ').first}' : 'Olá', orElse: () => 'Olá');
+    final greeting = profile.maybeWhen(
+        data: (p) =>
+            p.name?.trim().isNotEmpty == true ? 'Olá, ${p.name!.trim().split(' ').first}' : 'Olá',
+        orElse: () => 'Olá');
 
     return Row(
       children: [
@@ -82,7 +92,8 @@ class _HomeTopRow extends ConsumerWidget {
             children: [
               Text(greeting, style: text.titleLarge?.copyWith(color: cs.onSurface)),
               const SizedBox(height: 4),
-              Text('Seu plano de hoje em um só toque.', style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.3)),
+              Text('Seu plano de hoje em um só toque.',
+                  style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.3)),
             ],
           ),
         ),
@@ -92,7 +103,8 @@ class _HomeTopRow extends ConsumerWidget {
           label: 'Alerts',
           onTap: () {
             // Fase 10 (OneSignal) entra depois.
-            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Notificações entram na Fase 10.')));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(content: Text('Notificações entram na Fase 10.')));
           },
         ),
       ],
@@ -118,7 +130,10 @@ class _IconPillButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(999), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
+        decoration: BoxDecoration(
+            color: cs.surface,
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.7))),
         child: Icon(icon, color: cs.onSurface, size: 20),
       ),
     );
@@ -152,27 +167,39 @@ class _StreakStrip extends ConsumerWidget {
               Container(
                 width: 40,
                 height: 40,
-                decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(16)),
-                child: const Icon(Icons.local_fire_department_rounded, color: Colors.white, size: 20),
+                decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.16),
+                    borderRadius: BorderRadius.circular(16)),
+                child:
+                    const Icon(Icons.local_fire_department_rounded, color: Colors.white, size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('$current dias seguidos', style: text.titleSmall?.copyWith(color: Colors.white)),
+                    Text('$current dias seguidos',
+                        style: text.titleSmall?.copyWith(color: Colors.white)),
                     const SizedBox(height: 2),
-                    Text('Recorde: $longest', style: text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.85))),
+                    Text('Recorde: $longest',
+                        style:
+                            text.bodySmall?.copyWith(color: Colors.white.withValues(alpha: 0.85))),
                   ],
                 ),
               ),
-              Text('Streak', style: text.labelMedium?.copyWith(color: Colors.white.withValues(alpha: 0.9))),
+              Text('Streak',
+                  style: text.labelMedium?.copyWith(color: Colors.white.withValues(alpha: 0.9))),
             ],
           );
         },
         loading: () => Row(
           children: [
-            Container(width: 40, height: 40, decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(16))),
+            Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(16))),
             const SizedBox(width: 12),
             Expanded(child: _ShimmerLine(color: Colors.white.withValues(alpha: 0.28))),
           ],
@@ -181,7 +208,9 @@ class _StreakStrip extends ConsumerWidget {
           children: [
             const Icon(Icons.warning_amber_rounded, color: Colors.white),
             const SizedBox(width: 8),
-            Expanded(child: Text('Não foi possível carregar sua sequência.', style: text.bodySmall?.copyWith(color: Colors.white))),
+            Expanded(
+                child: Text('Não foi possível carregar sua sequência.',
+                    style: text.bodySmall?.copyWith(color: Colors.white))),
           ],
         ),
       ),
@@ -232,23 +261,29 @@ class _PlanCard extends ConsumerWidget {
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                        decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(999)),
-                        child: Text('Dia $day • $badge', style: text.labelMedium?.copyWith(color: cs.onPrimaryContainer)),
+                        decoration: BoxDecoration(
+                            color: cs.primaryContainer, borderRadius: BorderRadius.circular(999)),
+                        child: Text('Dia $day • $badge',
+                            style: text.labelMedium?.copyWith(color: cs.onPrimaryContainer)),
                       ),
                       const Spacer(),
-                      Text('${minutes}min', style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
+                      Text('${minutes}min',
+                          style: text.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Text(s.title, style: text.titleMedium?.copyWith(color: cs.onSurface, height: 1.2)),
+                  Text(s.title,
+                      style: text.titleMedium?.copyWith(color: cs.onSurface, height: 1.2)),
                   const SizedBox(height: 4),
-                  Text(s.narrator?.isNotEmpty == true ? s.narrator! : 'Seu guia de hoje', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                  Text(s.narrator?.isNotEmpty == true ? s.narrator! : 'Seu guia de hoje',
+                      style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                   const SizedBox(height: 14),
                   Row(
                     children: [
                       Expanded(
                         child: FilledButton.icon(
-                          onPressed: () => context.push(AppRoutePaths.session.replaceFirst(':id', s.id)),
+                          onPressed: () =>
+                              context.push(AppRoutePaths.session.replaceFirst(':id', s.id)),
                           icon: Icon(Icons.play_arrow_rounded, color: cs.onPrimary),
                           label: Text('Começar agora', style: TextStyle(color: cs.onPrimary)),
                         ),
@@ -292,13 +327,17 @@ class _EmptyPlanCard extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+        decoration: BoxDecoration(
+            color: cs.surface,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
         child: Row(
           children: [
             Container(
               width: 44,
               height: 44,
-              decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: cs.primaryContainer, borderRadius: BorderRadius.circular(16)),
               child: Icon(Icons.auto_awesome_rounded, color: cs.primary),
             ),
             const SizedBox(width: 14),
@@ -306,9 +345,11 @@ class _EmptyPlanCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Crie seu plano de 21 dias', style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                  Text('Crie seu plano de 21 dias',
+                      style: text.titleSmall?.copyWith(color: cs.onSurface)),
                   const SizedBox(height: 4),
-                  Text('Volte ao onboarding para gerar seu plano personalizado.', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.35)),
+                  Text('Volte ao onboarding para gerar seu plano personalizado.',
+                      style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.35)),
                 ],
               ),
             ),
@@ -326,11 +367,18 @@ class _LoadingPlanCard extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+      decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(children: [Expanded(child: _ShimmerLine(color: cs.outlineVariant.withValues(alpha: 0.8))), const SizedBox(width: 10), _ShimmerLine(width: 46, color: cs.outlineVariant.withValues(alpha: 0.8))]),
+          Row(children: [
+            Expanded(child: _ShimmerLine(color: cs.outlineVariant.withValues(alpha: 0.8))),
+            const SizedBox(width: 10),
+            _ShimmerLine(width: 46, color: cs.outlineVariant.withValues(alpha: 0.8))
+          ]),
           const SizedBox(height: 12),
           _ShimmerLine(height: 18, color: cs.outlineVariant.withValues(alpha: 0.8)),
           const SizedBox(height: 8),
@@ -355,12 +403,17 @@ class _ErrorPlanCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+      decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
       child: Row(
         children: [
           Icon(Icons.error_outline_rounded, color: cs.error),
           const SizedBox(width: 10),
-          Expanded(child: Text(message, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.35))),
+          Expanded(
+              child: Text(message,
+                  style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant, height: 1.35))),
         ],
       ),
     );
@@ -405,7 +458,8 @@ class _QuickMicroRail extends ConsumerWidget {
           if (items.isEmpty) {
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text('Sem micro-práticas no catálogo ainda. (Seed da Fase 1)', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+              child: Text('Sem micro-práticas no catálogo ainda. (Seed da Fase 1)',
+                  style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
             );
           }
 
@@ -422,11 +476,17 @@ class _QuickMicroRail extends ConsumerWidget {
           scrollDirection: Axis.horizontal,
           itemCount: 4,
           separatorBuilder: (_, __) => const SizedBox(width: 12),
-          itemBuilder: (_, __) => Container(width: 220, decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9)))),
+          itemBuilder: (_, __) => Container(
+              width: 220,
+              decoration: BoxDecoration(
+                  color: cs.surface,
+                  borderRadius: BorderRadius.circular(AppRadius.lg),
+                  border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9)))),
         ),
         error: (e, _) => Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text('Falha ao carregar micro-práticas.', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+          child: Text('Falha ao carregar micro-práticas.',
+              style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
         ),
       ),
     );
@@ -466,19 +526,25 @@ class _QuickSessionCard extends StatelessWidget {
                 Container(
                   width: 36,
                   height: 36,
-                  decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
+                  decoration: BoxDecoration(
+                      color: cs.primaryContainer, borderRadius: BorderRadius.circular(14)),
                   child: Icon(Icons.bolt_rounded, color: cs.primary, size: 18),
                 ),
                 const Spacer(),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                  decoration: BoxDecoration(color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(999)),
-                  child: Text('${minutes}min', style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
+                  decoration: BoxDecoration(
+                      color: cs.surfaceContainerHighest, borderRadius: BorderRadius.circular(999)),
+                  child: Text('${minutes}min',
+                      style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)),
                 ),
               ],
             ),
             const SizedBox(height: 10),
-            Text(session.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.titleSmall?.copyWith(color: cs.onSurface, height: 1.2)),
+            Text(session.title,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: text.titleSmall?.copyWith(color: cs.onSurface, height: 1.2)),
             const Spacer(),
             Row(
               children: [
@@ -506,7 +572,9 @@ class _PopularList extends ConsumerWidget {
 
     return list.when(
       data: (items) {
-        if (items.isEmpty) return Text('Sem sessões populares ainda.', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant));
+        if (items.isEmpty)
+          return Text('Sem sessões populares ainda.',
+              style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant));
 
         return Column(
           children: [
@@ -518,9 +586,11 @@ class _PopularList extends ConsumerWidget {
         );
       },
       loading: () => Column(
-        children: List.generate(4, (i) => Padding(padding: const EdgeInsets.only(bottom: 10), child: _ShimmerRow())),
+        children: List.generate(
+            4, (i) => Padding(padding: const EdgeInsets.only(bottom: 10), child: _ShimmerRow())),
       ),
-      error: (e, _) => Text('Falha ao carregar populares.', style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+      error: (e, _) => Text('Falha ao carregar populares.',
+          style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
     );
   }
 }
@@ -544,13 +614,17 @@ class _PopularRow extends StatelessWidget {
       onTap: () => context.push(AppRoutePaths.session.replaceFirst(':id', session.id)),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+        decoration: BoxDecoration(
+            color: cs.surface,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
+            border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
         child: Row(
           children: [
             Container(
               width: 42,
               height: 42,
-              decoration: BoxDecoration(color: cs.tertiaryContainer, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: cs.tertiaryContainer, borderRadius: BorderRadius.circular(16)),
               child: Icon(Icons.self_improvement_rounded, color: cs.tertiary, size: 20),
             ),
             const SizedBox(width: 12),
@@ -558,9 +632,15 @@ class _PopularRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(session.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                  Text(session.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.titleSmall?.copyWith(color: cs.onSurface)),
                   const SizedBox(height: 2),
-                  Text('${minutes}min • ${session.narrator ?? 'Guiado'}', maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+                  Text('${minutes}min • ${session.narrator ?? 'Guiado'}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
                 ],
               ),
             ),
@@ -593,7 +673,10 @@ class _SmallOutlineIconButton extends StatelessWidget {
         child: Container(
           width: 46,
           height: 46,
-          decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+          decoration: BoxDecoration(
+              color: cs.surface,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
           child: Icon(icon, color: cs.onSurface),
         ),
       ),
@@ -618,7 +701,8 @@ class _ShimmerLineState extends State<_ShimmerLine> with SingleTickerProviderSta
   @override
   void initState() {
     super.initState();
-    _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..repeat(reverse: true);
+    _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
+      ..repeat(reverse: true);
   }
 
   @override
@@ -636,7 +720,9 @@ class _ShimmerLineState extends State<_ShimmerLine> with SingleTickerProviderSta
         return Container(
           width: widget.width,
           height: widget.height,
-          decoration: BoxDecoration(color: widget.color.withValues(alpha: alpha), borderRadius: BorderRadius.circular(999)),
+          decoration: BoxDecoration(
+              color: widget.color.withValues(alpha: alpha),
+              borderRadius: BorderRadius.circular(999)),
         );
       },
     );
@@ -649,10 +735,18 @@ class _ShimmerRow extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(color: cs.surface, borderRadius: BorderRadius.circular(AppRadius.lg), border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
+      decoration: BoxDecoration(
+          color: cs.surface,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.9))),
       child: Row(
         children: [
-          Container(width: 42, height: 42, decoration: BoxDecoration(color: cs.outlineVariant.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(16))),
+          Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                  color: cs.outlineVariant.withValues(alpha: 0.45),
+                  borderRadius: BorderRadius.circular(16))),
           const SizedBox(width: 12),
           Expanded(child: _ShimmerLine(color: cs.outlineVariant.withValues(alpha: 0.7))),
         ],

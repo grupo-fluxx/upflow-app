@@ -5,7 +5,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 @immutable
 class MyProfileRecord {
-  const MyProfileRecord({required this.id, required this.name, required this.email, required this.avatarUrl, required this.primaryGoal, required this.subscriptionStatus, required this.notificationEnabled, required this.notificationTime});
+  const MyProfileRecord(
+      {required this.id,
+      required this.name,
+      required this.email,
+      required this.avatarUrl,
+      required this.primaryGoal,
+      required this.subscriptionStatus,
+      required this.notificationEnabled,
+      required this.notificationTime});
 
   final String id;
   final String? name;
@@ -34,7 +42,10 @@ class MyProfileRecord {
 
 @immutable
 class ProfileStats {
-  const ProfileStats({required this.totalCompletedSessions, required this.totalMinutes, required this.last14dSessions});
+  const ProfileStats(
+      {required this.totalCompletedSessions,
+      required this.totalMinutes,
+      required this.last14dSessions});
 
   final int totalCompletedSessions;
   final int totalMinutes;
@@ -50,7 +61,12 @@ class MoodPoint {
 
 @immutable
 class MoodInsights {
-  const MoodInsights({required this.bestCategory, required this.bestMood, required this.totalSessions14d, required this.avgMoodAfter, required this.recommendationText});
+  const MoodInsights(
+      {required this.bestCategory,
+      required this.bestMood,
+      required this.totalSessions14d,
+      required this.avgMoodAfter,
+      required this.recommendationText});
 
   final String? bestCategory;
   final double? bestMood;
@@ -69,7 +85,13 @@ class MoodInsights {
 
 @immutable
 class AchievementRecord {
-  const AchievementRecord({required this.id, required this.key, required this.title, required this.description, required this.emoji, required this.unlockedAt});
+  const AchievementRecord(
+      {required this.id,
+      required this.key,
+      required this.title,
+      required this.description,
+      required this.emoji,
+      required this.unlockedAt});
 
   final String id;
   final String key;
@@ -110,9 +132,12 @@ class ProfileRepository {
 
   final SupabaseClient _client;
 
-  Future<void> updateNotificationSettings({required String userId, required bool enabled, String? time}) async {
+  Future<void> updateNotificationSettings(
+      {required String userId, required bool enabled, String? time}) async {
     try {
-      await _client.from('profiles').update({'notification_enabled': enabled, 'notification_time': time}).eq('id', userId);
+      await _client
+          .from('profiles')
+          .update({'notification_enabled': enabled, 'notification_time': time}).eq('id', userId);
     } catch (e) {
       debugPrint('ProfileRepository.updateNotificationSettings failed: $e');
       rethrow;
@@ -123,7 +148,8 @@ class ProfileRepository {
     try {
       final row = await _client
           .from('profiles')
-          .select('id,name,email,avatar_url,primary_goal,subscription_status,notification_enabled,notification_time')
+          .select(
+              'id,name,email,avatar_url,primary_goal,subscription_status,notification_enabled,notification_time')
           .eq('id', userId)
           .maybeSingle();
       if (row == null) throw StateError('Profile not found for userId=$userId');
@@ -236,8 +262,14 @@ class ProfileRepository {
   Future<List<AchievementRecord>> fetchAchievements(String userId) async {
     try {
       // Evita filtros em left join (podem virar inner join dependendo do PostgREST).
-      final all = await _client.from('achievements').select('id,key,title,description,emoji').order('id', ascending: true);
-      final unlocked = await _client.from('user_achievements').select('achievement_id,unlocked_at').eq('user_id', userId);
+      final all = await _client
+          .from('achievements')
+          .select('id,key,title,description,emoji')
+          .order('id', ascending: true);
+      final unlocked = await _client
+          .from('user_achievements')
+          .select('achievement_id,unlocked_at')
+          .eq('user_id', userId);
 
       final unlockedMap = <String, DateTime>{};
       for (final r in (unlocked as List).cast<dynamic>()) {

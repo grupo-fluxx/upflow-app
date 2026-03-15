@@ -22,7 +22,10 @@ class OnboardingWelcomePage extends ConsumerWidget {
         height: 180,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [cs.primary, cs.tertiary]),
+          gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [cs.primary, cs.tertiary]),
         ),
         child: Center(
           child: Icon(Icons.self_improvement_rounded, size: 64, color: cs.onPrimary),

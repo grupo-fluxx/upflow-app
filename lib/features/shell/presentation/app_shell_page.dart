@@ -65,18 +65,35 @@ class AppShellPage extends ConsumerWidget {
                   Container(
                     decoration: BoxDecoration(
                       color: cs.surface,
-                      border: Border(top: BorderSide(color: cs.outlineVariant.withValues(alpha: 0.25), width: 1)),
+                      border: Border(
+                          top: BorderSide(
+                              color: cs.outlineVariant.withValues(alpha: 0.25), width: 1)),
                     ),
                     child: NavigationBar(
                       selectedIndex: index,
                       onDestinationSelected: (i) => _goToIndex(context, i),
                       indicatorColor: cs.primaryContainer,
                       destinations: [
-                        NavigationDestination(icon: Icon(Icons.home_rounded, color: cs.onSurfaceVariant), selectedIcon: Icon(Icons.home_rounded, color: cs.primary), label: l10n.tabHome),
-                        NavigationDestination(icon: Icon(Icons.nights_stay_rounded, color: cs.onSurfaceVariant), selectedIcon: Icon(Icons.nights_stay_rounded, color: cs.primary), label: l10n.tabSleep),
-                        NavigationDestination(icon: Icon(Icons.self_improvement_rounded, color: cs.onSurfaceVariant), selectedIcon: Icon(Icons.self_improvement_rounded, color: cs.primary), label: l10n.tabMind),
-                        NavigationDestination(icon: Icon(Icons.auto_awesome_rounded, color: cs.onSurfaceVariant), selectedIcon: Icon(Icons.auto_awesome_rounded, color: cs.primary), label: l10n.tabPrograms),
-                        NavigationDestination(icon: Icon(Icons.person_rounded, color: cs.onSurfaceVariant), selectedIcon: Icon(Icons.person_rounded, color: cs.primary), label: l10n.tabProfile),
+                        NavigationDestination(
+                            icon: Icon(Icons.home_rounded, color: cs.onSurfaceVariant),
+                            selectedIcon: Icon(Icons.home_rounded, color: cs.primary),
+                            label: l10n.tabHome),
+                        NavigationDestination(
+                            icon: Icon(Icons.nights_stay_rounded, color: cs.onSurfaceVariant),
+                            selectedIcon: Icon(Icons.nights_stay_rounded, color: cs.primary),
+                            label: l10n.tabSleep),
+                        NavigationDestination(
+                            icon: Icon(Icons.self_improvement_rounded, color: cs.onSurfaceVariant),
+                            selectedIcon: Icon(Icons.self_improvement_rounded, color: cs.primary),
+                            label: l10n.tabMind),
+                        NavigationDestination(
+                            icon: Icon(Icons.auto_awesome_rounded, color: cs.onSurfaceVariant),
+                            selectedIcon: Icon(Icons.auto_awesome_rounded, color: cs.primary),
+                            label: l10n.tabPrograms),
+                        NavigationDestination(
+                            icon: Icon(Icons.person_rounded, color: cs.onSurfaceVariant),
+                            selectedIcon: Icon(Icons.person_rounded, color: cs.primary),
+                            label: l10n.tabProfile),
                       ],
                     ),
                   ),

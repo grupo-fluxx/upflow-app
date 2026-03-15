@@ -15,7 +15,8 @@ class MoodSparkline extends StatelessWidget {
       height: height,
       width: double.infinity,
       child: CustomPaint(
-        painter: _MoodSparklinePainter(points: points, color: cs.primary, gridColor: cs.outlineVariant),
+        painter:
+            _MoodSparklinePainter(points: points, color: cs.primary, gridColor: cs.outlineVariant),
       ),
     );
   }
@@ -44,7 +45,8 @@ class _MoodSparklinePainter extends CustomPainter {
       // Desenha um “ponto” central se tiver 1 item, para não parecer quebrado.
       if (points.isNotEmpty) {
         final p = Paint()..color = color;
-        canvas.drawCircle(Offset(size.width * 0.5, _yForMood(points.first.mood, size.height)), 3.8, p);
+        canvas.drawCircle(
+            Offset(size.width * 0.5, _yForMood(points.first.mood, size.height)), 3.8, p);
       }
       return;
     }
@@ -102,5 +104,8 @@ class _MoodSparklinePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _MoodSparklinePainter oldDelegate) => oldDelegate.points != points || oldDelegate.color != color || oldDelegate.gridColor != gridColor;
+  bool shouldRepaint(covariant _MoodSparklinePainter oldDelegate) =>
+      oldDelegate.points != points ||
+      oldDelegate.color != color ||
+      oldDelegate.gridColor != gridColor;
 }

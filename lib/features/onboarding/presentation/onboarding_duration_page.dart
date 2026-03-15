@@ -44,7 +44,8 @@ class _OnboardingDurationPageState extends ConsumerState<OnboardingDurationPage>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${_value.toInt()} min', style: text.headlineSmall?.copyWith(color: cs.onSurface)),
+                Text('${_value.toInt()} min',
+                    style: text.headlineSmall?.copyWith(color: cs.onSurface)),
                 const SizedBox(height: 10),
                 Slider(
                   value: _value,
@@ -53,12 +54,17 @@ class _OnboardingDurationPageState extends ConsumerState<OnboardingDurationPage>
                   divisions: _stops.length - 1,
                   onChanged: (v) {
                     setState(() => _value = v);
-                    ref.read(onboardingControllerProvider.notifier).setSessionDurationMinutes(v.toInt());
+                    ref
+                        .read(onboardingControllerProvider.notifier)
+                        .setSessionDurationMinutes(v.toInt());
                   },
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: _stops.map((s) => Text('${s.toInt()}', style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant))).toList(),
+                  children: _stops
+                      .map((s) => Text('${s.toInt()}',
+                          style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant)))
+                      .toList(),
                 ),
               ],
             ),

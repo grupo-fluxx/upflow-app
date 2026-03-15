@@ -22,13 +22,25 @@ class OnboardingGoalPage extends ConsumerWidget {
       subtitle: 'Isso ajuda a montar seu plano inicial de 21 dias.',
       body: Column(
         children: [
-          _GoalCard(title: 'Dormir melhor', icon: Icons.nights_stay_rounded, onTap: () => select(PrimaryGoal.sleepBetter)),
+          _GoalCard(
+              title: 'Dormir melhor',
+              icon: Icons.nights_stay_rounded,
+              onTap: () => select(PrimaryGoal.sleepBetter)),
           const SizedBox(height: 12),
-          _GoalCard(title: 'Reduzir ansiedade', icon: Icons.favorite_rounded, onTap: () => select(PrimaryGoal.reduceAnxiety)),
+          _GoalCard(
+              title: 'Reduzir ansiedade',
+              icon: Icons.favorite_rounded,
+              onTap: () => select(PrimaryGoal.reduceAnxiety)),
           const SizedBox(height: 12),
-          _GoalCard(title: 'Focar mais', icon: Icons.center_focus_strong_rounded, onTap: () => select(PrimaryGoal.focusMore)),
+          _GoalCard(
+              title: 'Focar mais',
+              icon: Icons.center_focus_strong_rounded,
+              onTap: () => select(PrimaryGoal.focusMore)),
           const SizedBox(height: 12),
-          _GoalCard(title: 'Melhorar humor', icon: Icons.wb_sunny_rounded, onTap: () => select(PrimaryGoal.improveMood)),
+          _GoalCard(
+              title: 'Melhorar humor',
+              icon: Icons.wb_sunny_rounded,
+              onTap: () => select(PrimaryGoal.improveMood)),
           const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
@@ -72,7 +84,8 @@ class _GoalCard extends StatelessWidget {
             Container(
               width: 46,
               height: 46,
-              decoration: BoxDecoration(color: cs.primaryContainer, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: cs.primaryContainer, borderRadius: BorderRadius.circular(16)),
               child: Icon(icon, color: cs.primary),
             ),
             const SizedBox(width: 14),

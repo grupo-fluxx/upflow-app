@@ -129,7 +129,8 @@ class AnalyticsService {
 
   Future<void> captureError(Object error, StackTrace? stackTrace, {String? hint}) async {
     try {
-      await Sentry.captureException(error, stackTrace: stackTrace, hint: Hint.withMap({'hint': hint}));
+      await Sentry.captureException(error,
+          stackTrace: stackTrace, hint: Hint.withMap({'hint': hint}));
     } catch (e) {
       debugPrint('AnalyticsService.captureError failed: $e');
     }

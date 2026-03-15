@@ -20,7 +20,6 @@ class AppRoutePaths {
   static const paywall = '/paywall';
 }
 
-
 class AppRouteNames {
   static const onboardingWelcome = 'onboarding_welcome';
   static const onboardingGoal = 'onboarding_goal';
@@ -41,4 +40,3 @@ class AppRouteNames {
   static const program = 'program';
   static const paywall = 'paywall';
 }
-
