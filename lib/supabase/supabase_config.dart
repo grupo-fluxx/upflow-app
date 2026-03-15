@@ -2,8 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Generic Supabase configuration template
-/// Replace YOUR_ and YOUR_ with your actual values
+/// Supabase configuration and initialization.
+///
+/// Connection Pooling:
+/// - Enabled in Supabase dashboard (PgBouncer, Transaction mode, Pool size: 15)
+/// - Automatically handled by Supabase Flutter SDK
+/// - No code changes needed on client side
+/// - See lib/supabase/connection_pooling_guide.md for setup instructions
 class SupabaseConfig {
   static const String supabaseUrl = 'https://htdhpvomjejvjhoiqorz.supabase.co';
   static const String anonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0ZGhwdm9tamVqdmpob2lxb3J6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0OTcwNzEsImV4cCI6MjA4OTA3MzA3MX0.K4qEmL5Nka9_orEkppQ8x-1Aw7oj89j8KD-LFcpBVG0';
