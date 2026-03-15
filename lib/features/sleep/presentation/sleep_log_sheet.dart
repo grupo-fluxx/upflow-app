@@ -67,7 +67,7 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
         ),
         padding: EdgeInsets.fromLTRB(20, 14, 20, 16 + viewInsets.bottom),
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: size.height * 0.92),
+          constraints: BoxConstraints(maxHeight: size.height * 0.68),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -79,12 +79,12 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                       color: cs.outlineVariant, borderRadius: BorderRadius.circular(99)),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 10),
               Text('Registrar noite', style: text.titleMedium?.copyWith(color: cs.onSurface)),
-              const SizedBox(height: 6),
+              const SizedBox(height: 4),
               Text('Acompanhe consistência e qualidade do seu sono.',
                   style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
-              const SizedBox(height: 18),
+              const SizedBox(height: 14),
               Expanded(
                 child: SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -98,7 +98,7 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                         onTap: () => _pickDateTime(
                             initial: _sleepTime, onPicked: (dt) => setState(() => _sleepTime = dt)),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 8),
                       _InfoTile(
                         icon: Icons.wb_sunny_rounded,
                         label: 'Acordou',
@@ -106,9 +106,9 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                         onTap: () => _pickDateTime(
                             initial: _wakeTime, onPicked: (dt) => setState(() => _wakeTime = dt)),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 12),
                       Text('Qualidade', style: text.titleSmall?.copyWith(color: cs.onSurface)),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 6),
                       Row(
                         children: [
                           for (var i = 1; i <= 5; i++)
@@ -121,7 +121,7 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                                   borderRadius: BorderRadius.circular(14),
                                   onTap: () => setState(() => _quality = i),
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(vertical: 12),
+                                    padding: const EdgeInsets.symmetric(vertical: 10),
                                     decoration: BoxDecoration(
                                       color: _quality == i
                                           ? cs.primaryContainer
@@ -144,12 +144,12 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
                             ),
                         ],
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 12),
                       if (_saving)
                         const Center(
                             child: Padding(
-                                padding: EdgeInsets.all(8), child: CircularProgressIndicator())),
-                      const SizedBox(height: 8),
+                                padding: EdgeInsets.all(6), child: CircularProgressIndicator())),
+                      const SizedBox(height: 4),
                     ],
                   ),
                 ),
