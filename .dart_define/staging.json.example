@@ -1,0 +1,11 @@
+{
+  "FLAVOR": "staging",
+  "SUPABASE_URL": "https://xxx.supabase.co",
+  "SUPABASE_ANON_KEY": "eyJ... (your staging anon key)",
+  "SENTRY_DSN": "https://...",
+  "POSTHOG_API_KEY": "",
+  "POSTHOG_HOST": "https://app.posthog.com",
+  "ONESIGNAL_APP_ID": "",
+  "REVENUECAT_IOS_PUBLIC_KEY": "",
+  "REVENUECAT_ANDROID_PUBLIC_KEY": ""
+}

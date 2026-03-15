@@ -10,12 +10,18 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 /// - No code changes needed on client side
 /// - See lib/supabase/connection_pooling_guide.md for setup instructions
 class SupabaseConfig {
-  static const String supabaseUrl = 'https://htdhpvomjejvjhoiqorz.supabase.co';
-  static const String anonKey =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0ZGhwdm9tamVqdmpob2lxb3J6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM0OTcwNzEsImV4cCI6MjA4OTA3MzA3MX0.K4qEmL5Nka9_orEkppQ8x-1Aw7oj89j8KD-LFcpBVG0';
+  static const String _supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  static const String _anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
   static Future<void> initialize() async {
-    await Supabase.initialize(url: supabaseUrl, anonKey: anonKey, debug: kDebugMode);
+    if (_supabaseUrl.isEmpty || _anonKey.isEmpty) {
+      throw Exception(
+        'SUPABASE_URL and SUPABASE_ANON_KEY are not configured. '
+        'Please run with --dart-define-from-file=.dart_define/dev.json '
+        'or set these environment variables.',
+      );
+    }
+    await Supabase.initialize(url: _supabaseUrl, anonKey: _anonKey, debug: kDebugMode);
   }
 
   static SupabaseClient get client => Supabase.instance.client;

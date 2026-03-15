@@ -18,6 +18,10 @@
 *.key
 *.pem
 
+# Flutter dart-define secrets (keep .example files for documentation)
+.dart_define/*.json
+!.dart_define/*.example.json
+
 # Dependencies
 node_modules/
 .dart_tool/
