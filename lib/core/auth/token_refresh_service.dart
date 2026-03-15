@@ -56,18 +56,17 @@ class TokenRefreshService {
         return;
       }
 
-      final expiresAt = session.expiresAt;
-      if (expiresAt == null) {
-        debugPrint('[TokenRefreshService] Session has no expiry');
+      // Calculate time until expiry using expiresIn (seconds) if available
+      final expiresIn = session.expiresIn;
+      if (expiresIn == null) {
+        debugPrint('[TokenRefreshService] Session has no expiry info');
         return;
       }
 
-      final now = DateTime.now();
-      final timeUntilExpiry = expiresAt.difference(now);
-
-      if (timeUntilExpiry.inMinutes <= _refreshBufferMinutes) {
+      final expiryDuration = Duration(seconds: expiresIn);
+      if (expiryDuration.inMinutes <= _refreshBufferMinutes) {
         debugPrint(
-          '[TokenRefreshService] Token expires in ${timeUntilExpiry.inMinutes} min, refreshing now',
+          '[TokenRefreshService] Token expires in ${expiryDuration.inMinutes} min, refreshing now',
         );
         await _performRefresh();
       }
@@ -88,13 +87,19 @@ class TokenRefreshService {
 
       // Perform the actual refresh
       final authResponse = await auth.refreshSession();
-      final newSession = authResponse?.session;
+      final newSession = authResponse.session;
 
       if (newSession != null) {
+        // Calculate expiry time from expiresIn (seconds)
+        final expiresIn = newSession.expiresIn;
+        final expiresAt = expiresIn != null
+            ? DateTime.now().add(Duration(seconds: expiresIn))
+            : null;
+
         // Store the new refresh token securely
         await _storage.saveRefreshToken(
           newSession.refreshToken ?? '',
-          expiresAt: newSession.expiresAt,
+          expiresAt: expiresAt,
         );
         debugPrint('[TokenRefreshService] Token refreshed successfully');
       } else {
