@@ -85,73 +85,71 @@ class _SleepLogSheetState extends ConsumerState<SleepLogSheet> {
               Text('Acompanhe consistência e qualidade do seu sono.',
                   style: text.bodyMedium?.copyWith(color: cs.onSurfaceVariant, height: 1.4)),
               const SizedBox(height: 14),
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _InfoTile(
-                        icon: Icons.nights_stay_rounded,
-                        label: 'Dormiu',
-                        value: fmt(_sleepTime),
-                        onTap: () => _pickDateTime(
-                            initial: _sleepTime, onPicked: (dt) => setState(() => _sleepTime = dt)),
-                      ),
-                      const SizedBox(height: 8),
-                      _InfoTile(
-                        icon: Icons.wb_sunny_rounded,
-                        label: 'Acordou',
-                        value: fmt(_wakeTime),
-                        onTap: () => _pickDateTime(
-                            initial: _wakeTime, onPicked: (dt) => setState(() => _wakeTime = dt)),
-                      ),
-                      const SizedBox(height: 12),
-                      Text('Qualidade', style: text.titleSmall?.copyWith(color: cs.onSurface)),
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          for (var i = 1; i <= 5; i++)
-                            Expanded(
-                              child: Padding(
-                                padding: EdgeInsets.only(right: i == 5 ? 0 : 8),
-                                child: InkWell(
-                                  splashFactory: NoSplash.splashFactory,
-                                  highlightColor: Colors.transparent,
-                                  borderRadius: BorderRadius.circular(14),
-                                  onTap: () => setState(() => _quality = i),
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(vertical: 10),
-                                    decoration: BoxDecoration(
-                                      color: _quality == i
-                                          ? cs.primaryContainer
-                                          : cs.surfaceContainerHighest,
-                                      borderRadius: BorderRadius.circular(14),
-                                      border: Border.all(
-                                          color: _quality == i
-                                              ? cs.primary.withValues(alpha: 0.35)
-                                              : cs.outlineVariant.withValues(alpha: 0.7)),
-                                    ),
-                                    child: Center(
-                                        child: Text(i.toString(),
-                                            style: text.titleSmall?.copyWith(
-                                                color: _quality == i
-                                                    ? cs.onPrimaryContainer
-                                                    : cs.onSurface))),
+              SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _InfoTile(
+                      icon: Icons.nights_stay_rounded,
+                      label: 'Dormiu',
+                      value: fmt(_sleepTime),
+                      onTap: () => _pickDateTime(
+                          initial: _sleepTime, onPicked: (dt) => setState(() => _sleepTime = dt)),
+                    ),
+                    const SizedBox(height: 8),
+                    _InfoTile(
+                      icon: Icons.wb_sunny_rounded,
+                      label: 'Acordou',
+                      value: fmt(_wakeTime),
+                      onTap: () => _pickDateTime(
+                          initial: _wakeTime, onPicked: (dt) => setState(() => _wakeTime = dt)),
+                    ),
+                    const SizedBox(height: 12),
+                    Text('Qualidade', style: text.titleSmall?.copyWith(color: cs.onSurface)),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        for (var i = 1; i <= 5; i++)
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(right: i == 5 ? 0 : 8),
+                              child: InkWell(
+                                splashFactory: NoSplash.splashFactory,
+                                highlightColor: Colors.transparent,
+                                borderRadius: BorderRadius.circular(14),
+                                onTap: () => setState(() => _quality = i),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 10),
+                                  decoration: BoxDecoration(
+                                    color: _quality == i
+                                        ? cs.primaryContainer
+                                        : cs.surfaceContainerHighest,
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                        color: _quality == i
+                                            ? cs.primary.withValues(alpha: 0.35)
+                                            : cs.outlineVariant.withValues(alpha: 0.7)),
                                   ),
+                                  child: Center(
+                                      child: Text(i.toString(),
+                                          style: text.titleSmall?.copyWith(
+                                              color: _quality == i
+                                                  ? cs.onPrimaryContainer
+                                                  : cs.onSurface))),
                                 ),
                               ),
                             ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      if (_saving)
-                        const Center(
-                            child: Padding(
-                                padding: EdgeInsets.all(6), child: CircularProgressIndicator())),
-                      const SizedBox(height: 4),
-                    ],
-                  ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    if (_saving)
+                      const Center(
+                          child: Padding(
+                              padding: EdgeInsets.all(6), child: CircularProgressIndicator())),
+                    const SizedBox(height: 4),
+                  ],
                 ),
               ),
               Row(
