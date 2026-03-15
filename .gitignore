@@ -1,30 +1,66 @@
 
+# ============================================
+# AIOS Framework (Keep out of production repo)
+# ============================================
+.aios-core/
+.aios/
+.agent/
+.antigravity/
+.codex/
+.cursor/
+.gemini/
+.claude/
 
-# Environment & Secrets (AIOS)
+# Environment & Secrets
 .env
 .env.local
 .env.*.local
 *.key
 *.pem
 
-# Dependencies (AIOS)
+# Dependencies
 node_modules/
-node_modules
+.dart_tool/
+.packages
 
-# Build & Logs (AIOS)
+# Build & Logs
 dist/
 build/
 *.log
 logs/
 
-# IDE & OS (AIOS)
+# IDE & OS
 .DS_Store
 Thumbs.db
 .idea/
 *.swp
+*.iml
 
-# AIOS Local (AIOS)
-.aios-core/local/
-.claude/settings.local.json
-.aios/install-log.txt
+# Flutter specifics
+coverage/
 .dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+
+# Web build
+web/build/
+
+# iOS & macOS
+ios/Pods/
+ios/Podfile.lock
+macos/Pods/
+macos/Podfile.lock
+
+# Android
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/release/
+
+# VS Code
+.vscode/
+*.code-workspace
