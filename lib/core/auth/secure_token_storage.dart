@@ -1,11 +1,38 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+/// Abstract interface for secure token storage.
+abstract class ITokenStorage {
+  Future<void> write({required String key, required String value});
+  Future<String?> read({required String key});
+  Future<void> delete({required String key});
+}
+
+/// Real implementation using FlutterSecureStorage.
+class _FlutterSecureStorageAdapter implements ITokenStorage {
+  final _storage = const FlutterSecureStorage();
+
+  @override
+  Future<void> write({required String key, required String value}) =>
+      _storage.write(key: key, value: value);
+
+  @override
+  Future<String?> read({required String key}) =>
+      _storage.read(key: key);
+
+  @override
+  Future<void> delete({required String key}) =>
+      _storage.delete(key: key);
+}
+
 /// Secure storage for refresh tokens using platform-native encryption.
 class SecureTokenStorage {
   static const _refreshTokenKey = 'supabase_refresh_token';
   static const _tokenExpiryKey = 'supabase_token_expiry';
 
-  final _storage = const FlutterSecureStorage();
+  final ITokenStorage _storage;
+
+  SecureTokenStorage({ITokenStorage? storage})
+      : _storage = storage ?? _FlutterSecureStorageAdapter();
 
   /// Stores refresh token securely with expiry timestamp.
   Future<void> saveRefreshToken(String token, {DateTime? expiresAt}) async {

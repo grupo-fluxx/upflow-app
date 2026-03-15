@@ -7,7 +7,8 @@ void main() {
     late SecureTokenStorage storage;
 
     setUp(() {
-      storage = SecureTokenStorage();
+      // Use fake storage instead of real plugin
+      storage = SecureTokenStorage(storage: _FakeTokenStorage());
     });
 
     test('saves and retrieves refresh token', () async {
@@ -114,9 +115,31 @@ void main() {
   });
 }
 
+/// Fake implementation of token storage for testing (in-memory).
+class _FakeTokenStorage implements ITokenStorage {
+  final _store = <String, String>{};
+
+  @override
+  Future<void> write({required String key, required String value}) async {
+    _store[key] = value;
+  }
+
+  @override
+  Future<String?> read({required String key}) async {
+    return _store[key];
+  }
+
+  @override
+  Future<void> delete({required String key}) async {
+    _store.remove(key);
+  }
+}
+
 /// Fake implementation for testing (doesn't require FlutterSecureStorage platform channels).
 class FakeSecureTokenStorage extends SecureTokenStorage {
   final _tokenStore = <String, String>{};
+
+  FakeSecureTokenStorage() : super(storage: _FakeTokenStorage());
 
   @override
   Future<void> saveRefreshToken(String token, {DateTime? expiresAt}) async {
