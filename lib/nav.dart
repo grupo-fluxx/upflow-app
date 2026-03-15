@@ -118,7 +118,10 @@ class AppRouter {
       GoRoute(
         path: AppRoutePaths.onboardingSignUp,
         name: AppRouteNames.onboardingSignUp,
-        pageBuilder: (context, state) => const FadeSlidePage(child: OnboardingSignUpPage()),
+        pageBuilder: (context, state) {
+          final isLogin = state.extra as bool? ?? false;
+          return FadeSlidePage(child: OnboardingSignUpPage(isLogin: isLogin));
+        },
       ),
       GoRoute(
         path: AppRoutePaths.onboardingPlan,

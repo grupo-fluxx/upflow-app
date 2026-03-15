@@ -52,7 +52,7 @@ class OnboardingWelcomePage extends ConsumerWidget {
             height: 52,
             child: OutlinedButton.icon(
               onPressed: () {
-                context.go(AppRoutePaths.onboardingSignUp);
+                context.go(AppRoutePaths.onboardingSignUp, extra: true);
               },
               icon: Icon(Icons.login_rounded, color: cs.primary),
               label: Text(l10n.haveAccountLogin, style: TextStyle(color: cs.primary)),

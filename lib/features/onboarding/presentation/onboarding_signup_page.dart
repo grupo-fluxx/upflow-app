@@ -15,7 +15,9 @@ import 'package:upflow_1/features/onboarding/data/onboarding_providers.dart';
 import 'package:upflow_1/features/onboarding/presentation/onboarding_scaffold.dart';
 
 class OnboardingSignUpPage extends ConsumerStatefulWidget {
-  const OnboardingSignUpPage({super.key});
+  const OnboardingSignUpPage({super.key, this.isLogin = false});
+
+  final bool isLogin;
 
   @override
   ConsumerState<OnboardingSignUpPage> createState() => _OnboardingSignUpPageState();
@@ -24,7 +26,13 @@ class OnboardingSignUpPage extends ConsumerStatefulWidget {
 class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
-  bool _isLogin = false;
+  late bool _isLogin;
+
+  @override
+  void initState() {
+    super.initState();
+    _isLogin = widget.isLogin;
+  }
 
   @override
   void dispose() {
@@ -49,15 +57,18 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
     }
 
     final onboarding = ref.read(onboardingControllerProvider);
-    if (onboarding.primaryGoal == null ||
-        onboarding.meditationExperience == null ||
-        onboarding.preferredTime == null) {
-      _showError(l10n.finishOnboardingChoices);
-      return;
-    }
-    if (!_isLogin && !onboarding.hasAcceptedTerms) {
-      _showError(l10n.mustAcceptLegal);
-      return;
+    // Only validate onboarding if signing up (not logging in)
+    if (!_isLogin) {
+      if (onboarding.primaryGoal == null ||
+          onboarding.meditationExperience == null ||
+          onboarding.preferredTime == null) {
+        _showError(l10n.finishOnboardingChoices);
+        return;
+      }
+      if (!onboarding.hasAcceptedTerms) {
+        _showError(l10n.mustAcceptLegal);
+        return;
+      }
     }
 
     try {
