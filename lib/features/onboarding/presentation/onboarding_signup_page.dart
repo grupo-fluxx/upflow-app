@@ -55,7 +55,7 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
       _showError(l10n.finishOnboardingChoices);
       return;
     }
-    if (!onboarding.hasAcceptedTerms) {
+    if (!_isLogin && !onboarding.hasAcceptedTerms) {
       _showError(l10n.mustAcceptLegal);
       return;
     }

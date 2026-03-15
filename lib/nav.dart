@@ -30,16 +30,24 @@ class AppRouter {
   static final _rootKey = GlobalKey<NavigatorState>(debugLabel: 'root');
   static final _shellKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
   static final _authListenable = SupabaseAuthListenable();
+  static final Map<String, bool> _userPlanCache = {};
 
   /// Check if user has a plan (completed onboarding)
   static Future<bool> _hasUserPlan(String userId) async {
+    // Return cached result if available
+    if (_userPlanCache.containsKey(userId)) {
+      return _userPlanCache[userId]!;
+    }
+
     try {
       final result = await SupabaseConfig.client
           .from('user_plans')
           .select('id')
           .eq('user_id', userId)
           .limit(1);
-      return (result as List).isNotEmpty;
+      final hasUserPlan = result.isNotEmpty;
+      _userPlanCache[userId] = hasUserPlan;
+      return hasUserPlan;
     } catch (e) {
       debugPrint('Failed to check user_plans for $userId: $e');
       return false;
