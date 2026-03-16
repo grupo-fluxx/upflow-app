@@ -264,6 +264,7 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
     final progressSeconds = state.position.inSeconds;
 
     try {
+      debugPrint('[SessionComplete] Starting RPC call for session: ${current.sessionId}');
       await _callCompleteSessionRpc(
         client: SupabaseConfig.client,
         sessionId: current.sessionId,
@@ -276,6 +277,7 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
         completed: completed,
         source: current.source,
       );
+      debugPrint('[SessionComplete] RPC call succeeded');
 
       await ref.read(analyticsServiceProvider).capture(
         AnalyticsEvents.sessionCompleted,
@@ -295,8 +297,9 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
       state =
           state.copyWith(lastCompletedSessionId: current.sessionId, lastCompletionAt: completedAt);
     } catch (e) {
-      debugPrint('completeSession RPC failed: $e');
+      debugPrint('[SessionComplete] ❌ RPC FAILED: $e');
       state = state.copyWith(errorMessage: 'Não foi possível salvar sua sessão agora.');
+      rethrow;
     }
   }
 
@@ -339,6 +342,12 @@ Future<void> _callCompleteSessionRpc({
     'p_source': source ?? 'catalog',
   };
 
-  debugPrint('complete_session params: $params');
-  await client.rpc('complete_session', params: params);
+  debugPrint('[RPC] complete_session params: $params');
+  try {
+    final result = await client.rpc('complete_session', params: params);
+    debugPrint('[RPC] ✅ Success: $result');
+  } catch (e) {
+    debugPrint('[RPC] ❌ Error calling complete_session: $e');
+    rethrow;
+  }
 }
