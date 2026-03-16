@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -6,6 +8,10 @@ class RevenueCatService {
   RevenueCatService();
 
   bool _configured = false;
+  final _customerInfoController = StreamController<CustomerInfo>.broadcast();
+
+  /// Stream of real-time entitlement changes from RevenueCat.
+  Stream<CustomerInfo> get customerInfoStream => _customerInfoController.stream;
 
   String? _apiKeyForPlatform() {
     if (kIsWeb) return null;
@@ -19,7 +25,6 @@ class RevenueCatService {
       case TargetPlatform.android:
         return androidKey.isEmpty ? null : androidKey;
       default:
-        // Windows/Linux are not supported by purchases_flutter.
         return null;
     }
   }
@@ -40,10 +45,21 @@ class RevenueCatService {
       final config = PurchasesConfiguration(apiKey)..appUserID = appUserId;
       await Purchases.configure(config);
       _configured = true;
+
+      Purchases.addCustomerInfoUpdateListener((info) {
+        debugPrint('RevenueCatService: customerInfo updated — active entitlements: ${info.entitlements.active.keys}');
+        _customerInfoController.add(info);
+      });
     } catch (e) {
       debugPrint('RevenueCatService.ensureConfigured failed: $e');
       rethrow;
     }
+  }
+
+  bool get isConfigured => _configured;
+
+  void dispose() {
+    _customerInfoController.close();
   }
 
   Future<Offerings?> getOfferings() async {
@@ -79,7 +95,8 @@ class RevenueCatService {
   Future<CustomerInfo?> purchase({required Package package}) async {
     if (kIsWeb) return null;
     try {
-      final PurchaseResult res = await Purchases.purchasePackage(package);
+      // ignore: deprecated_member_use
+      final res = await Purchases.purchasePackage(package);
       return res.customerInfo;
     } on PlatformException catch (e) {
       // Cancel is not an error for UX.

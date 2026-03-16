@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -8,14 +10,23 @@ import 'package:upflow_1/features/paywall/data/revenuecat_service.dart';
 import 'package:upflow_1/features/profile/data/profile_providers.dart';
 import 'package:upflow_1/supabase/supabase_config.dart';
 
-final revenueCatServiceProvider = Provider<RevenueCatService>((ref) => RevenueCatService());
+final revenueCatServiceProvider = Provider<RevenueCatService>((ref) {
+  final service = RevenueCatService();
+  ref.onDispose(service.dispose);
+  return service;
+});
 
 final paywallControllerProvider =
     NotifierProvider<PaywallController, PaywallState>(PaywallController.new);
 
 class PaywallController extends Notifier<PaywallState> {
+  StreamSubscription<CustomerInfo>? _customerInfoSub;
+
   @override
-  PaywallState build() => PaywallState.loading;
+  PaywallState build() {
+    ref.onDispose(() => _customerInfoSub?.cancel());
+    return PaywallState.loading;
+  }
 
   Future<void> load() async {
     final user = SupabaseConfig.auth.currentUser;
@@ -39,7 +50,7 @@ class PaywallController extends Notifier<PaywallState> {
       String? priceLabel;
       bool premium = serverPremium;
 
-      if (!kIsWeb) {
+      if (!kIsWeb && rc.isConfigured) {
         final info = await rc.getCustomerInfo();
         if (info != null) premium = premium || rc.isPremiumFromCustomerInfo(info);
 
@@ -48,12 +59,50 @@ class PaywallController extends Notifier<PaywallState> {
         final pkg =
             current?.availablePackages.isNotEmpty == true ? current!.availablePackages.first : null;
         if (pkg != null) priceLabel = pkg.storeProduct.priceString;
+
+        // Listen for real-time entitlement changes.
+        _customerInfoSub?.cancel();
+        _customerInfoSub = rc.customerInfoStream.listen(_onCustomerInfoUpdate);
       }
 
       state = state.copyWith(isLoading: false, isPremium: premium, priceLabel: priceLabel);
     } catch (e) {
       debugPrint('PaywallController.load failed: $e');
       state = state.copyWith(isLoading: false, error: e.toString());
+    }
+  }
+
+  void _onCustomerInfoUpdate(CustomerInfo info) {
+    final rc = ref.read(revenueCatServiceProvider);
+    final premium = rc.isPremiumFromCustomerInfo(info);
+    if (premium != state.isPremium) {
+      state = state.copyWith(isPremium: premium);
+      ref.invalidate(myProfileProvider);
+    }
+  }
+
+  /// Re-check premium status (e.g. when app returns from background).
+  Future<void> refreshPremiumStatus() async {
+    final user = SupabaseConfig.auth.currentUser;
+    if (user == null) return;
+
+    try {
+      ref.invalidate(myProfileProvider);
+      final profile = await ref.read(myProfileProvider.future);
+      final serverPremium = (profile.subscriptionStatus ?? '') == 'premium' ||
+          (profile.subscriptionStatus ?? '') == 'trial';
+
+      bool premium = serverPremium;
+
+      final rc = ref.read(revenueCatServiceProvider);
+      if (!kIsWeb && rc.isConfigured) {
+        final info = await rc.getCustomerInfo();
+        if (info != null) premium = premium || rc.isPremiumFromCustomerInfo(info);
+      }
+
+      state = state.copyWith(isPremium: premium);
+    } catch (e) {
+      debugPrint('PaywallController.refreshPremiumStatus failed: $e');
     }
   }
 
@@ -79,7 +128,6 @@ class PaywallController extends Notifier<PaywallState> {
         properties: {'premium': premium, 'platform': kIsWeb ? 'web' : 'native'},
       );
 
-      // Invalidate profile so UI picks up server-side webhook changes when they arrive.
       ref.invalidate(myProfileProvider);
 
       state = state.copyWith(isLoading: false, isPremium: premium);

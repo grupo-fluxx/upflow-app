@@ -6,7 +6,6 @@ import 'package:upflow_1/core/analytics/analytics_events.dart';
 import 'package:upflow_1/core/analytics/analytics_providers.dart';
 import 'package:upflow_1/theme.dart';
 import 'package:upflow_1/features/paywall/data/paywall_providers.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class PaywallPage extends ConsumerStatefulWidget {
   const PaywallPage({super.key});
@@ -133,15 +132,18 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       icon: Icon(Icons.verified_rounded, color: cs.onPrimary),
                       label: Text('Você já é Premium', style: TextStyle(color: cs.onPrimary)),
                     )
+                  else if (kIsWeb)
+                    FilledButton.icon(
+                      onPressed: null,
+                      icon: Icon(Icons.phone_android_rounded, color: cs.onSurfaceVariant),
+                      label: Text('Assine pelo app iOS ou Android',
+                          style: TextStyle(color: cs.onSurfaceVariant)),
+                    )
                   else
                     FilledButton.icon(
                       onPressed: state.isLoading
                           ? null
                           : () async {
-                              if (kIsWeb) {
-                                await _openHotmart();
-                                return;
-                              }
                               await ref.read(paywallControllerProvider.notifier).purchasePrimary();
                               if (!mounted) return;
                               final after = ref.read(paywallControllerProvider);
@@ -151,26 +153,25 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
                       label: Text(state.isLoading ? 'Carregando...' : 'Assinar agora',
                           style: TextStyle(color: cs.onPrimary)),
                     ),
-                  const SizedBox(height: 10),
-                  OutlinedButton.icon(
-                    onPressed: state.isLoading
-                        ? null
-                        : () async {
-                            if (kIsWeb) {
-                              await _openHotmart();
-                              return;
-                            }
-                            await ref.read(paywallControllerProvider.notifier).restore();
-                          },
-                    icon: Icon(Icons.restore_rounded, color: cs.primary),
-                    label: Text('Já comprei • Restaurar', style: TextStyle(color: cs.onSurface)),
-                  ),
+                  if (!kIsWeb) ...[
+                    const SizedBox(height: 10),
+                    OutlinedButton.icon(
+                      onPressed: state.isLoading
+                          ? null
+                          : () async {
+                              await ref.read(paywallControllerProvider.notifier).restore();
+                            },
+                      icon: Icon(Icons.restore_rounded, color: cs.primary),
+                      label: Text('Já comprei • Restaurar', style: TextStyle(color: cs.onSurface)),
+                    ),
+                  ],
                 ],
               ),
             ),
             const SizedBox(height: 14),
             Text(
-              'Ao assinar, você concorda com os termos da loja. Na Fase 12 vamos adicionar termos e consentimento completos (LGPD).',
+              'Ao assinar, você concorda com os termos de uso e a política de privacidade. '
+              'A assinatura é renovada automaticamente. Cancele a qualquer momento nas configurações da loja.',
               style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant, height: 1.45),
             ),
           ],
@@ -179,14 +180,6 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
     );
   }
 
-  Future<void> _openHotmart() async {
-    // Placeholder para Fase 9 (Hotmart Web). Você pode setar a URL via env var.
-    const urlRaw = String.fromEnvironment('HOTMART_PAYWALL_URL', defaultValue: '');
-    if (urlRaw.isEmpty) return;
-    final uri = Uri.tryParse(urlRaw);
-    if (uri == null) return;
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
-  }
 }
 
 class _BenefitPill extends StatelessWidget {

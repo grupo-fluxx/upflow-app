@@ -5,6 +5,7 @@ import 'package:upflow_1/core/auth/token_refresh_service.dart';
 import 'package:upflow_1/core/l10n/app_strings.dart';
 import 'package:upflow_1/core/analytics/analytics_providers.dart';
 import 'package:upflow_1/core/notifications/notifications_providers.dart';
+import 'package:upflow_1/features/paywall/data/paywall_providers.dart';
 import 'package:upflow_1/nav.dart';
 import 'package:upflow_1/supabase/supabase_config.dart';
 import 'package:upflow_1/theme.dart';
@@ -16,12 +17,13 @@ class UpflowApp extends ConsumerStatefulWidget {
   ConsumerState<UpflowApp> createState() => _UpflowAppState();
 }
 
-class _UpflowAppState extends ConsumerState<UpflowApp> {
+class _UpflowAppState extends ConsumerState<UpflowApp> with WidgetsBindingObserver {
   late TokenRefreshService _tokenRefreshService;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
 
     // Initialize token refresh service
     _tokenRefreshService = TokenRefreshService();
@@ -38,7 +40,15 @@ class _UpflowAppState extends ConsumerState<UpflowApp> {
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      ref.read(paywallControllerProvider.notifier).refreshPremiumStatus();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _tokenRefreshService.stop();
     super.dispose();
   }
