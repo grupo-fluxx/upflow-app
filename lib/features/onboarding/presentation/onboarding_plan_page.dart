@@ -175,7 +175,7 @@ class _OnboardingPlanPageState extends ConsumerState<OnboardingPlanPage> {
                   width: double.infinity,
                   height: 52,
                   child: FilledButton.icon(
-                    onPressed: _isDone ? () => context.pushReplacement(AppRoutePaths.tabsHome) : null,
+                    onPressed: _isDone ? () => context.pushReplacement(AppRoutePaths.paywall) : null,
                     icon: Icon(Icons.play_arrow_rounded, color: cs.onPrimary),
                     label: Text('Começar meu plano', style: TextStyle(color: cs.onPrimary)),
                   ),

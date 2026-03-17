@@ -32,6 +32,11 @@ class AppRouter {
   static final _authListenable = SupabaseAuthListenable();
   static final Map<String, bool> _userPlanCache = {};
 
+  /// Clear user plan cache for a specific user
+  static void clearUserPlanCache(String userId) {
+    _userPlanCache.remove(userId);
+  }
+
   /// Check if user has a plan (completed onboarding)
   static Future<bool> _hasUserPlan(String userId) async {
     // Return cached result if available
@@ -54,6 +59,31 @@ class AppRouter {
     }
   }
 
+  /// Check if user has valid subscription (only way to access app)
+  /// Valid statuses are set by RevenueCat/Hotmart: 'trial' or 'premium'
+  static Future<bool> _hasValidSubscription(String userId) async {
+    try {
+      final result = await SupabaseConfig.client
+          .from('profiles')
+          .select('subscription_status')
+          .eq('id', userId)
+          .maybeSingle();
+
+      if (result == null) {
+        debugPrint('Profile not found for user $userId');
+        return false;
+      }
+
+      final subscriptionStatus = (result['subscription_status'] as String?)?.toLowerCase() ?? '';
+      // Valid statuses set by RevenueCat/Hotmart: 'trial' or 'premium'
+      final isValid = subscriptionStatus == 'trial' || subscriptionStatus == 'premium';
+      return isValid;
+    } catch (e) {
+      debugPrint('Failed to check subscription for $userId: $e');
+      return false;
+    }
+  }
+
   static final GoRouter router = GoRouter(
     navigatorKey: _rootKey,
     initialLocation: AppRoutePaths.onboardingWelcome,
@@ -65,23 +95,34 @@ class AppRouter {
       final loc = state.matchedLocation;
 
       final inOnboarding = loc.startsWith('/onboarding');
-      final inProtectedArea = !inOnboarding;
+      final inPaywall = loc == AppRoutePaths.paywall;
+      final inApp = !inOnboarding && !inPaywall;
 
       if (user == null) {
-        if (inProtectedArea) return AppRoutePaths.onboardingWelcome;
+        if (inApp) return AppRoutePaths.onboardingWelcome;
         return null;
       }
 
       // Verifica se user já tem um plano (onboarding foi completo)
       final hasUserPlan = await _hasUserPlan(user.id);
 
-      if (hasUserPlan) {
-        if (inOnboarding) return AppRoutePaths.tabsHome;
+      if (!hasUserPlan) {
+        // Não completou onboarding: mantém/redireciona para onboarding
+        if (!inOnboarding) return AppRoutePaths.onboardingWelcome;
         return null;
       }
 
-      // Logado, mas ainda não completou onboarding: mantém dentro do onboarding.
-      if (!inOnboarding) return AppRoutePaths.onboardingWelcome;
+      // Completou onboarding: verifica subscription
+      final hasValidSubscription = await _hasValidSubscription(user.id);
+
+      if (!hasValidSubscription) {
+        // Sem subscription válida: deve estar no paywall
+        if (!inPaywall) return AppRoutePaths.paywall;
+        return null;
+      }
+
+      // Tem subscription válida: acessa o app
+      if (inOnboarding || inPaywall) return AppRoutePaths.tabsHome;
       return null;
     },
     routes: [

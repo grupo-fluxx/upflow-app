@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:upflow_1/core/auth/app_auth_cache.dart';
 import 'package:upflow_1/features/onboarding/application/onboarding_controller.dart';
+import 'package:upflow_1/nav.dart';
 
 class OnboardingFlowService {
   OnboardingFlowService({required SupabaseClient client}) : _client = client;
@@ -113,6 +114,9 @@ class OnboardingFlowService {
       }).select('id');
 
       debugPrint('user_plans inserted: $inserted');
+
+      // Invalidate user plan cache so GoRouter redirect picks up the new plan
+      AppRouter.clearUserPlanCache(user.id);
 
       try {
         await _client

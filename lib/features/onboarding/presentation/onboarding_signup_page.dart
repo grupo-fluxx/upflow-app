@@ -208,7 +208,18 @@ class _OnboardingSignUpPageState extends ConsumerState<OnboardingSignUpPage> {
           ),
           const SizedBox(height: 12),
           TextButton(
-            onPressed: authUi.isLoading ? null : () => setState(() => _isLogin = !_isLogin),
+            onPressed: authUi.isLoading
+                ? null
+                : () {
+                    if (_isLogin) {
+                      // If in login mode and user wants to create account,
+                      // redirect to onboarding start (they must complete it)
+                      context.go(AppRoutePaths.onboardingGoal);
+                    } else {
+                      // If in signup mode and user wants to login, toggle mode
+                      setState(() => _isLogin = true);
+                    }
+                  },
             child: Text(_isLogin ? l10n.noAccountCreate : l10n.haveAccountLogin,
                 style: TextStyle(color: cs.primary)),
           ),

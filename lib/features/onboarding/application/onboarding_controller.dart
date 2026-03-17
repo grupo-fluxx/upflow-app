@@ -53,7 +53,6 @@ class OnboardingState {
       'preferred_time': preferredTime?.name,
       'session_duration': sessionDurationMinutes,
       'notification_enabled': false,
-      'subscription_status': 'trial',
       'onboarding_completed': false,
       'consent_accepted_at': DateTime.now().toUtc().toIso8601String(),
       'terms_version': 'v1',
