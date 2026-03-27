@@ -38,9 +38,10 @@ final _mindPopularProvider = FutureProvider<List<SessionRecord>>((ref) async {
 });
 
 final _mindByCategoryProvider =
-    FutureProvider.family<List<SessionRecord>, String>((ref, category) async {
-  return ref.watch(sessionRepositoryProvider).fetchList(
-      type: 'meditation', category: category, orderBy: 'play_count', descending: true, limit: 20);
+    FutureProvider.family<List<SessionRecord>, String>((ref, tag) async {
+  return ref
+      .watch(sessionRepositoryProvider)
+      .fetchList(tag: tag, orderBy: 'play_count', descending: true, limit: 20);
 });
 
 class MindPage extends ConsumerWidget {
@@ -394,8 +395,17 @@ class _MindCategoryCard extends ConsumerWidget {
       highlightColor: Colors.transparent,
       borderRadius: BorderRadius.circular(AppRadius.lg),
       onTap: () {
+        if (itemsAsync.isLoading) return;
         final items = itemsAsync.asData?.value;
-        if (items == null || items.isEmpty) return;
+        if (items == null || items.isEmpty) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(
+              content: Text('Nenhuma sessão disponível para ${category.title} ainda.'),
+              duration: const Duration(seconds: 2),
+            ));
+          return;
+        }
         _MindCategoryPickerSheet.show(context, title: category.title, items: items);
       },
       child: Container(

@@ -72,6 +72,7 @@ class SessionRepository {
   Future<List<SessionRecord>> fetchList(
       {String? type,
       String? category,
+      String? tag,
       int offset = 0,
       int limit = 20,
       String orderBy = 'created_at',
@@ -81,6 +82,7 @@ class SessionRepository {
           'id,title,description,narrator,audio_url,thumbnail_url,duration_seconds,type,category');
       if (type != null) query = query.eq('type', type);
       if (category != null) query = query.eq('category', category);
+      if (tag != null) query = query.contains('tags', [tag]);
       query = query.order(orderBy, ascending: !descending).range(offset, offset + limit - 1);
 
       final rows = await query;

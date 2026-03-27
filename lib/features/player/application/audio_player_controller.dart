@@ -191,6 +191,12 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
     if (state.current?.sessionId == meta.sessionId && _player.audioSource != null) return;
 
     try {
+      // Stop and reset the player before loading a new source.
+      // Without this, the web (HTML5) audio element may serve the
+      // previously-cached audio instead of the new URL.
+      await _player.stop();
+      await _player.seek(Duration.zero);
+
       state = state.copyWith(
           current: meta,
           isBuffering: true,
@@ -198,7 +204,7 @@ class AudioPlayerController extends Notifier<AudioPlayerUiState> {
           startedAt: DateTime.now(),
           clearCompletion: true);
       await _player.setUrl(meta.audioUrl);
-      state = state.copyWith(isBuffering: false);
+      state = state.copyWith(isBuffering: false, position: Duration.zero);
     } catch (e) {
       debugPrint('AudioPlayerController.load failed: $e');
       state =
